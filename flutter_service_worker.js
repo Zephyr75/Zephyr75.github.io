@@ -3,9 +3,10 @@ const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 const RESOURCES = {
-  "assets/AssetManifest.json": "e3b31214418fc9cdfdc837c4720e5cfe",
+  "assets/AssetManifest.json": "dc8bfa6c455f81da9f858f4a314833b4",
 "assets/FontManifest.json": "dc3d03800ccca4601324923c0b1d6d57",
 "assets/fonts/MaterialIcons-Regular.otf": "95db9098c58fd6db106f1116bae85a0b",
+"assets/images/english.png": "51eb82df7e9c39d317cf1643c4d58806",
 "assets/images/epfl.jpeg": "90f1432181fc1ec8099bfbcfcb6893b3",
 "assets/images/flipclock/result_0.png": "2dd21414adb3b7b9be5a2effbaeb85ef",
 "assets/images/flipclock/result_1.png": "eed964aa9d30f1ecda9c7d8214bf7a29",
@@ -247,9 +248,10 @@ const RESOURCES = {
 "assets/images/flipclock/result_97.png": "b13b9a9f001eaaf872db94ddf9f9eda9",
 "assets/images/flipclock/result_98.png": "263598517c58bd47b781bb4543017d7f",
 "assets/images/flipclock/result_99.png": "2f4849e567bac99dc611a8ea86de81ef",
+"assets/images/french.png": "fa71a573a261c6a9345f68fcd55b31be",
 "assets/images/koy.jpg": "77aa6f97bc6e5acaa9b83bd0dba6c12b",
 "assets/images/retro.jpg": "945291027d9205bbf7f350b6a786e218",
-"assets/NOTICES": "99e28e7839d254258bdc6e47f94e2d5a",
+"assets/NOTICES": "52f2c6cd7b7608fd4ffcc0df936ac330",
 "assets/packages/cupertino_icons/assets/CupertinoIcons.ttf": "6d342eb68f170c97609e9da345464e5e",
 "canvaskit/canvaskit.js": "c2b4e5f3d7a3d82aed024e7249a78487",
 "canvaskit/canvaskit.wasm": "4b83d89d9fecbea8ca46f2f760c5a9ba",
@@ -261,9 +263,9 @@ const RESOURCES = {
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
-"index.html": "f3cb3212afa6bf33df5b069a9045c8d4",
-"/": "f3cb3212afa6bf33df5b069a9045c8d4",
-"main.dart.js": "80f4663fea99ca361ad709373d69ac10",
+"index.html": "6580391d08dd142e9cc2accc5bd06892",
+"/": "6580391d08dd142e9cc2accc5bd06892",
+"main.dart.js": "484141ab0b5eff84bbb35414160cdf5f",
 "manifest.json": "daa37f09f530bd4ba36b288ec61f6170",
 "version.json": "445802ec1192a27dc8c53f6355e92713"
 };
