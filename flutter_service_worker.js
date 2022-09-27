@@ -251,7 +251,7 @@ const RESOURCES = {
 "assets/images/french.png": "fa71a573a261c6a9345f68fcd55b31be",
 "assets/images/koy.jpg": "77aa6f97bc6e5acaa9b83bd0dba6c12b",
 "assets/images/retro.jpg": "945291027d9205bbf7f350b6a786e218",
-"assets/NOTICES": "52f2c6cd7b7608fd4ffcc0df936ac330",
+"assets/NOTICES": "4b08ec2e63ebf6eaa262e0a4fd2cc58a",
 "assets/packages/cupertino_icons/assets/CupertinoIcons.ttf": "6d342eb68f170c97609e9da345464e5e",
 "canvaskit/canvaskit.js": "c2b4e5f3d7a3d82aed024e7249a78487",
 "canvaskit/canvaskit.wasm": "4b83d89d9fecbea8ca46f2f760c5a9ba",
@@ -263,9 +263,9 @@ const RESOURCES = {
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
-"index.html": "b4df313a4c5c3e076ddab9e11c74bd6f",
-"/": "b4df313a4c5c3e076ddab9e11c74bd6f",
-"main.dart.js": "66d00748e1323679a0008b94383ff20f",
+"index.html": "5e6d1fe41e24461b4dc07ef8056ef3bc",
+"/": "5e6d1fe41e24461b4dc07ef8056ef3bc",
+"main.dart.js": "23d716f6b42286597af792cbfb893321",
 "manifest.json": "daa37f09f530bd4ba36b288ec61f6170",
 "version.json": "445802ec1192a27dc8c53f6355e92713"
 };
