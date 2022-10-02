@@ -3,9 +3,11 @@ const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 const RESOURCES = {
-  "assets/AssetManifest.json": "3166a17ab3389d970ee4cfc8dabe2c77",
+  "assets/AssetManifest.json": "6427423821f3ddd719f66ca88d8f3c1e",
 "assets/FontManifest.json": "dc3d03800ccca4601324923c0b1d6d57",
 "assets/fonts/MaterialIcons-Regular.otf": "95db9098c58fd6db106f1116bae85a0b",
+"assets/images/arrow-down.png": "f986131e907c648e554ff460df11d0ca",
+"assets/images/arrow.png": "ae0319c74a5f20cf4e65c5f7f757e7bf",
 "assets/images/english.png": "51eb82df7e9c39d317cf1643c4d58806",
 "assets/images/epfl.jpeg": "90f1432181fc1ec8099bfbcfcb6893b3",
 "assets/images/flipclock/result_0.png": "2dd21414adb3b7b9be5a2effbaeb85ef",
@@ -269,9 +271,9 @@ const RESOURCES = {
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
-"index.html": "3d81cc4d7ab977797adb5eec92a7e544",
-"/": "3d81cc4d7ab977797adb5eec92a7e544",
-"main.dart.js": "35e6ff873764f0b2dbbeaccbbc55c745",
+"index.html": "5a0bbe33c411133b9de80999b160642d",
+"/": "5a0bbe33c411133b9de80999b160642d",
+"main.dart.js": "adb003b7d693fd618d327c769f5a5d87",
 "manifest.json": "daa37f09f530bd4ba36b288ec61f6170",
 "version.json": "445802ec1192a27dc8c53f6355e92713"
 };
