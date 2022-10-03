@@ -69285,7 +69285,7 @@ A.Ox.prototype={
 aq(){var s,r,q,p
 for(s=$.ajy(),r=this.d,q=0;q<2;++q){p=s[q]
 r.n(0,"/"+p.b,new A.abS(p))}this.aL()},
-G(a,b){return new A.xn(this.d,"/","Flutter Demo",null)}}
+G(a,b){return new A.xn(this.d,"/","Japan Impact",null)}}
 A.abR.prototype={
 $1(a){return B.HC},
 $S:144}

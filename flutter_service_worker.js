@@ -291,9 +291,9 @@ const RESOURCES = {
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
-"index.html": "8f5721b22aaab5e3ae7133b8d56bcce1",
-"/": "8f5721b22aaab5e3ae7133b8d56bcce1",
-"main.dart.js": "ab4c4a6e75358ce1a61f00c68cf1a64b",
+"index.html": "80e7052852e113e979ecbb2cb50f11e0",
+"/": "80e7052852e113e979ecbb2cb50f11e0",
+"main.dart.js": "3f53d32e181d6bee5b520bd4fdd5b30b",
 "manifest.json": "daa37f09f530bd4ba36b288ec61f6170",
 "version.json": "445802ec1192a27dc8c53f6355e92713"
 };
