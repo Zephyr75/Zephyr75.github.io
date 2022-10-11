@@ -3,7 +3,7 @@ const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 const RESOURCES = {
-  "assets/AssetManifest.json": "062828177a00067eece133a8a494595d",
+  "assets/AssetManifest.json": "6d4bc2742c3fe95559a53cad3d0bcbbe",
 "assets/FontManifest.json": "7aaf3996738086bbd796613e14ef9e45",
 "assets/fonts/MaterialIcons-Regular.otf": "95db9098c58fd6db106f1116bae85a0b",
 "assets/images/arrow-down.png": "f986131e907c648e554ff460df11d0ca",
@@ -262,7 +262,7 @@ const RESOURCES = {
 "assets/images/small3.png": "bc1fab16b8df08c07a45ee66a1128712",
 "assets/images/small4.png": "6c0c1a4770692476a82a19f26efe254d",
 "assets/images/train.png": "c9dd92cefd5d9578ed6ea40493d691b0",
-"assets/NOTICES": "8ceceb4271e8ce295c6690b01b14af15",
+"assets/NOTICES": "6a16851d4802087752850fcef26d7f58",
 "assets/packages/cupertino_icons/assets/CupertinoIcons.ttf": "6d342eb68f170c97609e9da345464e5e",
 "assets/packages/flutter_icons/fonts/AntDesign.ttf": "3a2ba31570920eeb9b1d217cabe58315",
 "assets/packages/flutter_icons/fonts/Entypo.ttf": "744ce60078c17d86006dd0edabcd59a7",
@@ -280,6 +280,7 @@ const RESOURCES = {
 "assets/packages/flutter_icons/fonts/SimpleLineIcons.ttf": "d2285965fe34b05465047401b8595dd0",
 "assets/packages/flutter_icons/fonts/weathericons.ttf": "4618f0de2a818e7ad3fe880e0b74d04a",
 "assets/packages/flutter_icons/fonts/Zocial.ttf": "5cdf883b18a5651a29a4d1ef276d2457",
+"assets/packages/timezone/data/latest_all.tzf": "016df80452fa51f0f61403cd259f2366",
 "canvaskit/canvaskit.js": "c2b4e5f3d7a3d82aed024e7249a78487",
 "canvaskit/canvaskit.wasm": "4b83d89d9fecbea8ca46f2f760c5a9ba",
 "canvaskit/profiling/canvaskit.js": "ae2949af4efc61d28a4a80fffa1db900",
@@ -291,9 +292,9 @@ const RESOURCES = {
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
-"index.html": "5dc16e5e850b457427e37ae5c3484644",
-"/": "5dc16e5e850b457427e37ae5c3484644",
-"main.dart.js": "5a2e82ab4d173fe483afdb343ff219ee",
+"index.html": "b7112359214d90f168b04a0a92767d60",
+"/": "b7112359214d90f168b04a0a92767d60",
+"main.dart.js": "fd3f5379f4dbe343e6063b259dde5289",
 "manifest.json": "daa37f09f530bd4ba36b288ec61f6170",
 "version.json": "445802ec1192a27dc8c53f6355e92713"
 };
