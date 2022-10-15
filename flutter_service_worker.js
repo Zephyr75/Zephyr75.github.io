@@ -3,7 +3,7 @@ const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 const RESOURCES = {
-  "assets/AssetManifest.json": "6d4bc2742c3fe95559a53cad3d0bcbbe",
+  "assets/AssetManifest.json": "90931e37830a53e1bf8ed3d80e49cad6",
 "assets/FontManifest.json": "7aaf3996738086bbd796613e14ef9e45",
 "assets/fonts/MaterialIcons-Regular.otf": "95db9098c58fd6db106f1116bae85a0b",
 "assets/images/arrow-down.png": "f986131e907c648e554ff460df11d0ca",
@@ -251,9 +251,11 @@ const RESOURCES = {
 "assets/images/flipclock/result_98.png": "263598517c58bd47b781bb4543017d7f",
 "assets/images/flipclock/result_99.png": "2f4849e567bac99dc611a8ea86de81ef",
 "assets/images/french.png": "fa71a573a261c6a9345f68fcd55b31be",
-"assets/images/home.jpg": "4cc3a1e93097778ee7f9f30bb9d752b7",
-"assets/images/home2.png": "f5125463b79a023ef59ea261ee50c909",
+"assets/images/home.jpg": "e8bf296fb74aaaa9c91e6e1177cebb1c",
+"assets/images/home2.png": "3588619877f9aae304293a3eedfd27b9",
+"assets/images/home2_old.png": "f5125463b79a023ef59ea261ee50c909",
 "assets/images/home3.png": "512167fc1d3c2b9379b073debcf78035",
+"assets/images/homeold.jpg": "4cc3a1e93097778ee7f9f30bb9d752b7",
 "assets/images/koy.jpg": "77aa6f97bc6e5acaa9b83bd0dba6c12b",
 "assets/images/programme.png": "c7fe9185ce563900127892d186e7ab7c",
 "assets/images/retro.jpg": "945291027d9205bbf7f350b6a786e218",
@@ -292,9 +294,9 @@ const RESOURCES = {
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
-"index.html": "74b084d478cc031c3f669aafa5f079bc",
-"/": "74b084d478cc031c3f669aafa5f079bc",
-"main.dart.js": "dc58d1b5f9790f09440d2c287cc13a63",
+"index.html": "d375c8314891d7269753b89b6ce254f6",
+"/": "d375c8314891d7269753b89b6ce254f6",
+"main.dart.js": "a3e2b0db1a3b14df4899514d5d0f12c2",
 "manifest.json": "daa37f09f530bd4ba36b288ec61f6170",
 "version.json": "445802ec1192a27dc8c53f6355e92713"
 };
