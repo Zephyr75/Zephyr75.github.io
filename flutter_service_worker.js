@@ -3,10 +3,9 @@ const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 const RESOURCES = {
-  "assets/AssetManifest.json": "90931e37830a53e1bf8ed3d80e49cad6",
+  "assets/AssetManifest.json": "0dcd8e7a653a38bd8593f0fa030b0fa5",
 "assets/FontManifest.json": "7aaf3996738086bbd796613e14ef9e45",
 "assets/fonts/MaterialIcons-Regular.otf": "95db9098c58fd6db106f1116bae85a0b",
-"assets/images/arrow-down.png": "f986131e907c648e554ff460df11d0ca",
 "assets/images/arrow.png": "ae0319c74a5f20cf4e65c5f7f757e7bf",
 "assets/images/english.png": "51eb82df7e9c39d317cf1643c4d58806",
 "assets/images/epfl.jpeg": "90f1432181fc1ec8099bfbcfcb6893b3",
@@ -264,7 +263,7 @@ const RESOURCES = {
 "assets/images/small3.png": "bc1fab16b8df08c07a45ee66a1128712",
 "assets/images/small4.png": "6c0c1a4770692476a82a19f26efe254d",
 "assets/images/train.png": "c9dd92cefd5d9578ed6ea40493d691b0",
-"assets/NOTICES": "c0bf505cad63728fa3ca04ca5f1113db",
+"assets/NOTICES": "f197a926372dafe742c529b7a93c8019",
 "assets/packages/cupertino_icons/assets/CupertinoIcons.ttf": "6d342eb68f170c97609e9da345464e5e",
 "assets/packages/flutter_icons/fonts/AntDesign.ttf": "3a2ba31570920eeb9b1d217cabe58315",
 "assets/packages/flutter_icons/fonts/Entypo.ttf": "744ce60078c17d86006dd0edabcd59a7",
@@ -294,9 +293,9 @@ const RESOURCES = {
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
-"index.html": "b9f5ee1e9c55c48c19089f1dbad4f027",
-"/": "b9f5ee1e9c55c48c19089f1dbad4f027",
-"main.dart.js": "f02ac5606ce9defb73fc2970a23d330d",
+"index.html": "44fb8a4b94e665f0bd7798655efb78fb",
+"/": "44fb8a4b94e665f0bd7798655efb78fb",
+"main.dart.js": "7c41a9ecc4de842fca75fd3b05d38734",
 "manifest.json": "daa37f09f530bd4ba36b288ec61f6170",
 "version.json": "445802ec1192a27dc8c53f6355e92713"
 };
