@@ -29052,8 +29052,7 @@ _.a=a
 _.b=b
 _.c=c
 _.d=d},
-U8:function U8(a,b){this.y=a
-this.at=b},
+U8:function U8(a){this.at=a},
 GE:function GE(a,b,c,d,e,f){var _=this
 _.a=a
 _.b=b
@@ -102731,7 +102730,7 @@ s.m(0,"color","white")
 s.m(0,"controls",1)
 s.m(0,"disablekb",0)
 s.m(0,"enablejsapi",1)
-s.m(0,"fs",this.y?1:0)
+s.m(0,"fs",0)
 s.m(0,"hl","en")
 s.m(0,"iv_load_policy",1)
 s.m(0,"loop",0)
@@ -102748,7 +102747,7 @@ s.m(0,"color","white")
 s.m(0,"controls",1)
 s.m(0,"disablekb",0)
 s.m(0,"enablejsapi",1)
-s.m(0,"fs",this.y?1:0)
+s.m(0,"fs",0)
 s.m(0,"hl","en")
 s.m(0,"iv_load_policy",1)
 s.m(0,"loop",0)
@@ -109879,8 +109878,8 @@ B.a1=new A.U4(0,"start")
 B.J9=new A.GB(0,"start")
 B.ahq=new A.GB(2,"center")
 B.ahx=new A.U5("","","",B.Z)
-B.ahy=new A.U8(!0,"https://www.youtube.com/embed/lyOCF7BRSqI")
-B.ajf=new A.U8(!1,"https://www.youtube.com")
+B.ajf=new A.U8("https://www.youtube.com")
+B.ahy=new A.U8("https://www.youtube.com/embed/lyOCF7BRSqI")
 B.rl=new A.tm(0,"waitingForSize")
 B.ahz=new A.tm(1,"creating")
 B.fj=new A.tm(2,"created")
