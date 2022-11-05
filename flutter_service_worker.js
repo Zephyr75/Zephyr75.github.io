@@ -3,7 +3,7 @@ const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 const RESOURCES = {
-  "assets/AssetManifest.json": "fbcdd99c4a3bff2dd898d46f689209e5",
+  "assets/AssetManifest.json": "fe03701f1370e364eada93c46b82d15c",
 "assets/FontManifest.json": "7aaf3996738086bbd796613e14ef9e45",
 "assets/fonts/MaterialIcons-Regular.otf": "95db9098c58fd6db106f1116bae85a0b",
 "assets/images/affiche.jpg": "e8bf296fb74aaaa9c91e6e1177cebb1c",
@@ -112,8 +112,9 @@ const RESOURCES = {
 "assets/images/flipclock/9_9.png": "5ee192555eb75d77ef7f8ff156bc8901",
 "assets/images/flipclock/empty.png": "722237f69e19dd6d555644edb3bf2d44",
 "assets/images/french.png": "fa71a573a261c6a9345f68fcd55b31be",
-"assets/images/home.jpg": "c689c8e8563c53d49380f1396aa1353d",
+"assets/images/home.jpg": "7906d11f0dd398df2c0b611d531e839d",
 "assets/images/home_background.jpg": "4cc3a1e93097778ee7f9f30bb9d752b7",
+"assets/images/home_old.jpg": "c689c8e8563c53d49380f1396aa1353d",
 "assets/images/home_png.png": "f5125463b79a023ef59ea261ee50c909",
 "assets/images/koy.jpg": "77aa6f97bc6e5acaa9b83bd0dba6c12b",
 "assets/images/programme.png": "c7fe9185ce563900127892d186e7ab7c",
@@ -155,9 +156,9 @@ const RESOURCES = {
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
-"index.html": "622f9e13456e74c64b09d525b00f23ae",
-"/": "622f9e13456e74c64b09d525b00f23ae",
-"main.dart.js": "55c1bc71634e86c99c91f9a8de6db832",
+"index.html": "cd9581bdb98bfa2b5fb1c711eb9a4416",
+"/": "cd9581bdb98bfa2b5fb1c711eb9a4416",
+"main.dart.js": "3aa51d6403272a833b216c2d2f7a1c8a",
 "manifest.json": "daa37f09f530bd4ba36b288ec61f6170",
 "version.json": "445802ec1192a27dc8c53f6355e92713"
 };
