@@ -124,7 +124,7 @@ const RESOURCES = {
 "assets/images/small3.png": "bc1fab16b8df08c07a45ee66a1128712",
 "assets/images/small4.png": "6c0c1a4770692476a82a19f26efe254d",
 "assets/images/train.png": "c9dd92cefd5d9578ed6ea40493d691b0",
-"assets/NOTICES": "74e96ba682b20df266a374d544d4da27",
+"assets/NOTICES": "0c334b62978c823d7240c37dba9c782e",
 "assets/packages/cupertino_icons/assets/CupertinoIcons.ttf": "6d342eb68f170c97609e9da345464e5e",
 "assets/packages/flutter_icons/fonts/AntDesign.ttf": "3a2ba31570920eeb9b1d217cabe58315",
 "assets/packages/flutter_icons/fonts/Entypo.ttf": "744ce60078c17d86006dd0edabcd59a7",
@@ -156,9 +156,9 @@ const RESOURCES = {
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
-"index.html": "cd9581bdb98bfa2b5fb1c711eb9a4416",
-"/": "cd9581bdb98bfa2b5fb1c711eb9a4416",
-"main.dart.js": "3aa51d6403272a833b216c2d2f7a1c8a",
+"index.html": "636d5d34245fb0497893875effd97b26",
+"/": "636d5d34245fb0497893875effd97b26",
+"main.dart.js": "8acd2080aae6b2fb09d6360f99b7bb33",
 "manifest.json": "daa37f09f530bd4ba36b288ec61f6170",
 "version.json": "445802ec1192a27dc8c53f6355e92713"
 };
