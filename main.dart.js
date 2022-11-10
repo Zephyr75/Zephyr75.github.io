@@ -25385,7 +25385,7 @@ while(true)switch(s){case 0:B.b.ad($.ra)
 s=2
 return A.z(A.akj(),$async$aKJ)
 case 2:for(q=$.ra,p=q.length,o=0;o<q.length;q.length===p||(0,A.a3)(q),++o){n=q[o]
-$.a6_().j(0,"/#/articles/"+A.f(n.r),new A.aKK(n))}a.$0()
+$.a6_().j(0,"/articles/"+A.f(n.r),new A.aKK(n))}a.$0()
 return A.q(null,r)}})
 return A.r($async$aKJ,r)},
 aKO(){var s=0,r=A.t(t.z)
