@@ -62885,7 +62885,7 @@ if(l.x||g.f.x){g.a.toString
 A.ct(a,B.a6,d).toString
 d=q.RG.z
 d.toString
-r.push(A.aY("Enter a valid time",f,f,f,f,d.c5(q.ay.at),f,f,f))}else r.push(B.abU)
+r.push(A.aY("Enter a valid time",f,f,f,f,d.c5(q.ay.at),f,f,f))}else r.push(B.abV)
 return new A.bi(B.Qr,A.cL(r,B.bz,B.p,B.r,B.Q),f)}}
 A.aHO.prototype={
 $0(){this.a.e.o1(0,this.b==null)},
@@ -92554,7 +92554,7 @@ p=A.aY(p,q,q,q,q,A.oZ(B.t,17,q,q),q,q,q)
 s=$.bl?"R\xe9cents":"Latest"
 s=A.m6(A.aY(s,q,q,q,q,A.oZ(B.t,17,q,q),q,q,q),q,new A.aH_(this),q)
 r=$.bl?"Ancients":"Oldest"
-return A.bH(A.a([B.bt,p,B.K1,s,A.m6(A.aY(r,q,q,q,q,A.oZ(B.t,17,q,q),q,q,q),q,new A.aH0(this),q)],t.p),B.x,B.p,B.r,q,q)}}
+return A.bH(A.a([B.bt,p,B.abT,s,A.m6(A.aY(r,q,q,q,q,A.oZ(B.t,17,q,q),q,q,q),q,new A.aH0(this),q)],t.p),B.x,B.p,B.r,q,q)}}
 A.aH1.prototype={
 $2(a,b){if(b.b==null)return B.cV
 return this.a.anT()},
@@ -92922,15 +92922,15 @@ p=$.bl?" m\xe9dia ":" media "
 p=A.aY(p,l,l,l,l,A.c1(l,20,l),l,l,l)
 o=$.bl?" autre ":" other "
 n=t.p
-o=A.bH(A.a([B.aj,j,B.K1,A.aNI(s,A.a([r,q,p,A.aY(o,l,l,l,l,A.c1(l,20,l),l,l,l)],n),B.LJ,B.kw,m.f,new A.a95(m),!1,B.k),B.aj],n),B.x,B.p,B.r,l,l)
-j=$.bl
-s=A.arj(!0,B.c_,!1,l,m.d,l,l,l,2,A.lA(l,B.a9I,l,l,l,l,l,l,!0,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,!1,l,l,l,j?"Entrez votre message ici":"Enter your message here",l,l,l,l,l,l,l,l,l,l,l,l,l),!0,l,!0,l,!1,l,l,l,l,l,l,10,l,l,!1,"\u2022",l,l,l,l,!1,l,l,B.hc,l,l,l,l,l,l,l,B.I,l,B.i0,l,l,l)
-j=j?"Envoyer":"Send"
-j=A.aY(j,l,l,l,l,A.c1(B.k,20,l),l,l,l)
-r=A.iZ(l,l,B.bl,l,l,l,l,l,l,B.abz,l,l,l,l,l,l,B.bG,l,l,l,l)
-j=A.cR(new A.Z8(new A.a96(m),l,l,l,r,B.f,l,!1,l,new A.Z9(j,B.RY,l),l),l,l)
-r=$.bl?"Vous pouvez \xe9galement nous contacter par mail sur communication@japan-impact.ch":"You can also contact us by email at communication@japan-impact.ch"
-return new A.bi(new A.an(k,0,k,0),A.cL(A.a([B.abX,o,B.bF,s,B.abV,j,B.bF,A.aY(r,l,l,l,l,A.c1(l,20,l),l,l,l)],n),B.x,B.p,B.r,B.Q),l)}}
+o=A.bH(A.a([B.aj,A.aNI(s,A.a([r,q,p,A.aY(o,l,l,l,l,A.c1(l,20,l),l,l,l)],n),B.LJ,B.kw,m.f,new A.a95(m),!1,B.k),B.aj],n),B.x,B.p,B.r,l,l)
+s=$.bl
+r=A.arj(!0,B.c_,!1,l,m.d,l,l,l,2,A.lA(l,B.a9I,l,l,l,l,l,l,!0,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,l,!1,l,l,l,s?"Entrez votre message ici":"Enter your message here",l,l,l,l,l,l,l,l,l,l,l,l,l),!0,l,!0,l,!1,l,l,l,l,l,l,10,l,l,!1,"\u2022",l,l,l,l,!1,l,l,B.hc,l,l,l,l,l,l,l,B.I,l,B.i0,l,l,l)
+s=s?"Envoyer":"Send"
+s=A.aY(s,l,l,l,l,A.c1(B.k,20,l),l,l,l)
+q=A.iZ(l,l,B.bl,l,l,l,l,l,l,B.abz,l,l,l,l,l,l,B.bG,l,l,l,l)
+s=A.cR(new A.Z8(new A.a96(m),l,l,l,q,B.f,l,!1,l,new A.Z9(s,B.RY,l),l),l,l)
+q=$.bl?"Vous pouvez \xe9galement nous contacter par mail sur communication@japan-impact.ch":"You can also contact us by email at communication@japan-impact.ch"
+return new A.bi(new A.an(k,0,k,0),A.cL(A.a([B.abY,j,B.K1,o,B.bF,r,B.abW,s,B.bF,A.aY(q,l,l,l,l,A.c1(l,20,l),l,l,l)],n),B.x,B.p,B.r,B.Q),l)}}
 A.a95.prototype={
 $1(a){var s=this.a
 s.R(new A.a94(s,a))},
@@ -93268,7 +93268,7 @@ l+=A.bz("EEEE",m).br(0,n.a.c.at[s])+" "+n.a.c.at[s].gbw()+":"+n.a.c.at[s].gbN()+
 n.d=l}l=$.ej||$.h3?20:300
 r=A.bH(n.a7H(0),B.x,B.p,B.r,m,m)
 q=$.ej
-p=q?B.abT:A.wp(n.a.c.y,B.ii,m,150)
+p=q?B.abU:A.wp(n.a.c.y,B.ii,m,150)
 q=q?new A.bi(B.uX,A.wp(n.a.c.y,B.ii,m,150),m):A.aF(m,m,B.f,m,m,m,m,m,m,m,m,m,m)
 o=t.p
 return new A.bi(new A.an(l,0,l,0),A.cL(A.a([r,B.dI,A.bH(A.a([p,A.cO(new A.bi(B.Qq,A.anF(A.ba(A.a([new A.iG(q,B.dD,m,m),new A.iG(new A.rd(n.a.c.ek(0),m),B.dD,m,m),new A.iG(new A.bi(B.uX,A.aY(n.d,m,m,m,m,A.oZ(B.bl,15,B.bh,m),m,m,m),m),B.dD,m,m)],t.VO),m,m,m,m),m,m,m,m),m),1)],o),B.x,B.p,B.r,m,m)],o),B.x,B.p,B.r,B.Q),m)}}
@@ -93974,7 +93974,7 @@ a_(){return new A.a0S(B.h)}}
 A.a0S.prototype={
 a7G(){var s,r,q,p,o,n=null,m=A.a([],t.p)
 m.push(B.bF)
-m.push(A.cR(A.aY("Remove activity",n,n,n,n,A.c1(n,20,n),n,n,n),n,n))
+m.push(A.cR(A.aY("Supprimer une activit\xe9",n,n,n,n,A.c1(n,20,n),n,n,n),n,n))
 m.push(B.bF)
 for(s=$.vx,r=s.length,q=0;q<s.length;s.length===r||(0,A.a3)(s),++q){p=s[q]
 o=p.hV(0)
@@ -93999,7 +93999,7 @@ a_(){return new A.a0T(B.h)}}
 A.a0T.prototype={
 a8z(){var s,r,q,p,o,n=null,m=A.a([],t.p)
 m.push(B.bF)
-m.push(A.cR(A.aY("Remove article",n,n,n,n,A.c1(n,20,n),n,n,n),n,n))
+m.push(A.cR(A.aY("Supprimer un article",n,n,n,n,A.c1(n,20,n),n,n,n),n,n))
 m.push(B.bF)
 for(s=$.ra,r=s.length,q=0;q<s.length;s.length===r||(0,A.a3)(s),++q){p=s[q]
 o=p.hV(0)
@@ -94019,7 +94019,7 @@ A.FF.prototype={
 a_(){return new A.a0U(B.h)}}
 A.a0U.prototype={
 F(a){var s=null,r=t.p
-return A.Ph(A.nE(new A.pw(A.aF(B.d9,A.bH(A.a([A.Vp(B.bl,!0,B.bl,A.a([A.u1(A.aY("Article",s,s,s,s,A.c1(s,17,s),s,s,s)),A.u1(A.aY("Activity",s,s,s,s,A.c1(s,17,s),s,s,s))],r),B.k),B.aj],r),B.x,B.p,B.r,s,s),B.f,B.by,s,s,s,s,s,s,s,s,s),B.kM,s),s,B.acP,s,s),0,2)}}
+return A.Ph(A.nE(new A.pw(A.aF(B.d9,A.bH(A.a([A.Vp(B.bl,!0,B.bl,A.a([A.u1(A.aY("Article",s,s,s,s,A.c1(s,17,s),s,s,s)),A.u1(A.aY("Activit\xe9",s,s,s,s,A.c1(s,17,s),s,s,s))],r),B.k),B.aj],r),B.x,B.p,B.r,s,s),B.f,B.by,s,s,s,s,s,s,s,s,s),B.kM,s),s,B.acP,s,s),0,2)}}
 A.Gu.prototype={
 a_(){return new A.a1Q(B.h)},
 E7(){return this.c.$0()}}
@@ -95175,7 +95175,7 @@ m=A.eF(!1,n,!0,A.aF(n,A.bH(A.a([l,B.S_],s),B.x,B.kj,B.r,n,n),B.f,n,n,m,n,n,n,B.Q
 l=o.a8Z()
 r=o.a.k4
 q=r!=null
-p=q&&r.e.x!=null?B.abY:A.aF(n,n,B.f,n,n,n,n,n,n,n,n,n,n)
+p=q&&r.e.x!=null?B.K1:A.aF(n,n,B.f,n,n,n,n,n,n,n,n,n,n)
 if(q&&r.e.x!=null){r=r.e.x
 r.toString
 r=A.bH(A.a([new A.bi(B.Qv,A.aY(r,n,n,n,n,A.bN(n,n,B.uf,n,n,n,n,n,n,n,n,12.5,n,n,n,n,n,!0,n,n,n,n,n,n,n,n),n,n,n),n)],s),B.x,B.p,B.r,n,n)}else r=A.aF(n,n,B.f,n,n,n,n,n,n,n,n,n,n)
@@ -117504,8 +117504,8 @@ B.R0=new A.Qo(B.v,B.v)
 B.v9=new A.Qp(1,"preventHorizontalOverlapping")
 B.mk=new A.D2(0,"tight")
 B.dl=new A.D2(1,"loose")
-B.abW=new A.dj(null,38,null,null)
-B.R1=new A.j1(1,B.dl,B.abW,null)
+B.abX=new A.dj(null,38,null,null)
+B.R1=new A.j1(1,B.dl,B.abX,null)
 B.R2=new A.D4(null)
 B.R3=new A.w5(null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.va=new A.w6(0,"Start")
@@ -120593,16 +120593,16 @@ B.kN=new A.dj(12,null,null,null)
 B.abS=new A.dj(15,null,null,null)
 B.K_=new A.dj(20,null,null,null)
 B.K0=new A.dj(50,null,null,null)
-B.K1=new A.dj(5,null,null,null)
+B.abT=new A.dj(5,null,null,null)
 B.dI=new A.dj(null,10,null,null)
-B.abT=new A.dj(null,150,null,null)
+B.abU=new A.dj(null,150,null,null)
 B.hZ=new A.dj(null,16,null,null)
 B.bp=new A.dj(null,20,null,null)
-B.abU=new A.dj(null,2,null,null)
-B.abV=new A.dj(null,30,null,null)
+B.abV=new A.dj(null,2,null,null)
+B.abW=new A.dj(null,30,null,null)
 B.bF=new A.dj(null,50,null,null)
-B.abX=new A.dj(null,51,null,null)
-B.abY=new A.dj(null,5,null,null)
+B.abY=new A.dj(null,51,null,null)
+B.K1=new A.dj(null,5,null,null)
 B.kO=new A.dj(null,8,null,null)
 B.cV=new A.dj(null,null,null,null)
 B.K2=new A.dj(1/0,1/0,null,null)
