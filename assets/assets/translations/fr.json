@@ -1,0 +1,102 @@
+{
+  "categoriesPageTitle": "MES BESOINS",
+  "seeAll": "Tout voir",
+
+  "closed": "Fermé",
+  "noScheduleAvailable": "Aucun horaire disponible",
+
+  "monday": "Lundi",
+  "tuesday":  "Mardi",
+  "wednesday": "Mercredi",
+  "thursday": "Jeudi",
+  "friday": "Vendredi",
+  "saturday": "Samedi",
+  "sunday": "Dimanche",
+
+  "currentlyOpen": "Actuellement Ouvert",
+  "currentlyClosed": "Actuellement Fermé",
+
+  "socialEmergency": "Urgence Sociale",
+  "socialEmergencySubtext": "Hébergement d'urgence / Informations / Couverture / Samu social",
+  "firefighter": "POMPIER",
+  "samu": "SAMU",
+  "samuSubtext" :"urgence médicale",
+
+  "infoTitle": "A propos",
+  "presentationTitle": "Présentation",
+  "presentationDescription": "La web-application PratiK est une application à destination des personnes en situation de grande précarité et aux bénévoles et travailleurs sociaux qui les accompagnent au quotidien. Cette application existe suite au constat que ces personnes souffrent d’une grande difficulté d’accès à leurs droits et aux services qui les concernent. PratiK permet une première orientation auprès des associations et institutions compétentes.",
+  "technicalSupportTitle": "Support technique",
+  "technicalSupportDescription": "PratiK est le fruit d’un travail bénévole et évolue régulièrement. Si vous constatez des problèmes d’affichage, des informations manquantes ou erronées, vous pouvez contacter notre équipe par e-mail. Merci de bien prendre note que cet e-mail n’est pas destiné aux urgences sociales et aucune réponse ne pourra être apportée dans ce domaine. Toute urgence sociale doit être adressée au 115 directement.",
+  "userDataTitle": "Données utilisateur",
+  "userDataDescription": "L’application PratiK s’engage à ne récupérer et à ne stocker aucune donnée utilisateur.",
+  "TermsAndConditionsOfUseTitle": "Conditions Générales d’utilisation",
+  "TermsAndConditionsOfUseDescription": "En utilisant PratiK l’utilisateur s’engage à ne pas perturber le bon fonctionnement de l’application, par quelque moyen et sous quelque prétexte. L’utilisateur ne respectant pas cet engagement pourra être poursuivi en justice.",
+  "developmentTitle": "Développement",
+  "developmentDescription": "Ce logiciel est développé par la Jeune Chambre Économique de Montpellier, le SIAO 34, Entraide SDF Montpellier et Montpellier Métropole Méditerranée.",
+
+  "reportTitle": "Informations manquantes ou éronée",
+  "reportButton": "Signaler une information éronée",
+  "addPlaceButton": "Proposer un lieu",
+
+  "noWifiMessage1": "Il semblerait que vous n'êtes pas connecté.e à internet !",
+  "noWifiMessage2": "Malheureusement, l'application ne peut pas encore être utilisée sans connexion internet...",
+  "tryAgain": "Réessayer",
+
+  "copy": "Copié !",
+
+  "PMRAccess": "Accès handicapé",
+  "petsAllowed": "Animaux autorisés",
+  "goThere": "Y aller",
+
+  "selectOpeningHours": "Selectionner une horraire d'ouverture",
+  "to": "de",
+  "hour": "heure",
+  "min": "min",
+  "at": "à",
+  "errHoursStartAfterEnd": "Votre heure de début est après votre heure de fin !",
+  "errWrongFormat": "Le format de votre horraire n'est pas bon",
+  "addTimeSlot": "Ajouter cet horraire",
+  "close": "Fermer",
+  "chooseANeed" : "Choisir un besoin",
+
+  "generalInfo": "Informations générales",
+  "placeName": "Nom du lieu",
+  "addressOrLongAndLat": "Addresse ou longitude et lattitude",
+  "phoneNumber": "Numéro de téléphone (optionnel)",
+  "description": "Description (optionnel)",
+  "whatNeedsDoesThiPlaceMeet": "A quel(s) besoin(s) répond ce lieu ?",
+  "addNeed": "Ajouter un besoin",
+  "otherNeedsNotInTheList": "D'autres besoin qui ne sont pas dans la liste ? (optionel)",
+  "openingHours": "Horraires d'ouverture",
+  "addOpeningHours": "Ajouter une horraire",
+  "suggestionSendMessage": "Ta proposition a bien été envoyé, merci à toi !",
+  "errMandatoryField": "Tous les champs non-optionnel doivent être complété",
+  "sendSuggestion": "Envoyer ma proposition",
+
+  "thisAppIsAvailableOnGooglePlay": "Cette application est disponible sur Google Play",
+  "continueOnWeb": "Continuer sur web",
+  "openGooglePlay": "Ouvrir le Google Play Store",
+
+  "noEmergencyNumberNow": "Aucun numéro pour l'instant",
+  "noEmergencyNumberForYourContry": "Nous n'avons pas de numéro d'urgence pour votre pays",
+
+  "noServiceTitle": "Une erreur est survenue !",
+  "noServiceDescription": "Il est possible que l'application soit momentanément indisponible...",
+
+  "reportPageTitle": "Signalement d'information(s) érronée(s)",
+  "whatIsTheErroneousInfo": "Quelles sont la ou les informations érronées ?",
+  "thisPlaceDoesntExist": "Ce lieu n'existe pas/plus",
+  "thePhoneNumber": "Le numéro de téléphone",
+  "theOpeningHours": "Les horaires d'ouverture",
+  "other": "Autre",
+  "thePlaceName": "Le nom du lieu",
+  "theAddress": "L'adresse",
+  "theServices": "Les services proposés",
+  "additionalInfo": "Informations suplémentaires (optionnel)",
+  "reportSendMessage": "Ton signalement a bien été enregistré, merci !",
+  "errPlaceNameMandatory": "Le nom du lieu est une information obligatoire",
+  "errAtLeastOneMustChecked": "Au moins une information éronée doit être cochée",
+  "sendTheReport": "Envoyer le signalement",
+
+  "moreInfoAboutAccomodation": "Informations supplémentaires"
+}
