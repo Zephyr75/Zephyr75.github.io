@@ -68125,7 +68125,7 @@ return l.charCodeAt(0)==0?l:l}}
 A.WO.prototype={
 S9(a){$.a9e().n(0,this,a)}}
 A.Cj.prototype={
-L(a){return B.Od}}
+L(a){return B.Oc}}
 A.Cl.prototype={
 L(a){var s=null,r=A.ka(this.c,!0,t.N)
 r.pop()
@@ -68173,7 +68173,7 @@ this.aW()},
 L(a){var s,r=this,q=null,p=r.a,o=A.h_(p.f+" ",q,q,q,B.iQ,q,q)
 p=p.r
 s=t.F
-return A.r3(q,A.aeC(A.b([B.Oc,o,new A.BM(1,B.l8,A.r3(q,A.vo(B.e4,A.b([A.af3(p,r.d,B.kv,22,9,B.BJ,p,r.f,new A.a5f(r),new A.a5g(r),q,B.fv),A.af3(!1,r.e,q,q,2,B.BK,!1,q,q,q,!1,B.Km)],s),B.aR,B.dP),q,q,q,q,q,q),q)],s),B.eP),q,q,q,q,q,q)}}
+return A.r3(q,A.aeC(A.b([B.Od,o,new A.BM(1,B.l8,A.r3(q,A.vo(B.e4,A.b([A.af3(p,r.d,B.kv,22,9,B.BJ,p,r.f,new A.a5f(r),new A.a5g(r),q,B.fv),A.af3(!1,r.e,q,q,2,B.BK,!1,q,q,q,!1,B.Km)],s),B.aR,B.dP),q,q,q,q,q,q),q)],s),B.eP),q,q,q,q,q,q)}}
 A.a5b.prototype={
 $0(){},
 $S:0}
@@ -73123,9 +73123,9 @@ B.Fq=new A.bg([50,B.zW,100,B.zS,200,B.zO,300,B.zL,400,B.zF,500,B.zE,600,B.zx,700
 B.FX=new A.hK(B.Fq,4293467747)
 B.Kj=new A.k(!0,B.FX,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
 B.Ob=new A.kI("I use arch btw",null,B.Kj,null,null,null,null,null,null)
+B.Oc=new A.kI("cd <directory_name> : change directory\nls : list folder content\ncat <file_name> : print file content\nclear : clear terminal\nhistory : show command history\nmail : send me an email\nneofetch : show system info\nxdg-open <project_name> : open project\nhelp : you're in it",null,B.iQ,null,null,null,null,null,null)
 B.Li=new A.k(!0,B.ig,null,null,null,null,16,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null)
-B.Oc=new A.kI("visitor@zeph:",null,B.Li,null,null,null,null,null,null)
-B.Od=new A.kI("cd <directory_name> : change directory\nls : list folder content\ncat <file_name> : print file content\nclear : clear terminal\nhistory : show command history\nmail : send me an email\nneofetch : show system info\nxdg-open <script_name> : run script\nhelp : you're in it",null,B.iQ,null,null,null,null,null,null)
+B.Od=new A.kI("visitor@zeph:",null,B.Li,null,null,null,null,null,null)
 B.RA=new A.a0A(0,"system")
 B.GC=new A.i(0.056,0.024)
 B.Gt=new A.i(0.108,0.3085)
