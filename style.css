@@ -1,0 +1,84 @@
+body {
+  background-color: #212121;
+  width: 70%;
+  margin: 0 auto; 
+}
+
+/* Media query for smaller screens */
+@media screen and (max-width: 1200px) {
+  body {
+    background-color: #212121;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+.container {
+  position: relative;
+  width: 100%;
+}
+
+.container image {
+  display: block;
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 1;
+}
+
+
+.buttons {
+  position: absolute;
+  bottom: 0; 
+  z-index: 0;
+}
+
+.button-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.button-container button {
+  border: none;
+  outline: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.button-container button:hover {
+  background-color: rgba(0, 0, 0, 0.2); /* Black color with 50% opacity on hover */
+}
+
+
+a {
+  text-decoration: none;
+  display: inline-block;
+  /* padding: 8px 16px; */
+  font-size: 7vw;
+  font-weight: bold;
+  font-family: 'Courier New', Courier, monospace;
+  padding: 0 100px;
+}
+
+a:hover {
+  color: rgb(100, 100, 100);
+}
+
+.previous {
+  color: white;
+}
+
+.next {
+  color: white;
+}
+
+
+
+.arrows {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+
+}
