@@ -14,170 +14,18 @@
   };
   const keyFor = (person, i) => `gift:${person.name}:${i}:${person.presents[i].image}`;
 
-  // ---------- wrapping paper designs ----------
-  const PAPERS = [
-    { bg: "#c8102e", dark: "#9c0c24", motif: "dots",    motifColor: "#fdf6e3", ribbon: "#f4c542", ribbonDark: "#c99a1e" },
-    { bg: "#1f7a4c", dark: "#155b38", motif: "stripes", motifColor: "#2f9a63", ribbon: "#d62839", ribbonDark: "#9e1a28" },
-    { bg: "#1d3557", dark: "#12243d", motif: "stars",   motifColor: "#ffd166", ribbon: "#e9ecef", ribbonDark: "#adb5bd" },
-    { bg: "#e0a526", dark: "#b8851a", motif: "dots",    motifColor: "#c8102e", ribbon: "#1f7a4c", ribbonDark: "#155b38" },
-    { bg: "#6a3d9a", dark: "#4d2a72", motif: "stripes", motifColor: "#7d4fb0", ribbon: "#ff8fab", ribbonDark: "#d6627f" },
-    { bg: "#f1faee", dark: "#d8e2dc", motif: "trees",   motifColor: "#2a9d8f", ribbon: "#c8102e", ribbonDark: "#9c0c24" },
-  ];
+  // ---------- theme ----------
+  const THEMES = window.THEMES;
+  const themeName = new URLSearchParams(location.search).get("theme") || CFG.theme || "classic";
+  const THEME = THEMES[themeName] || THEMES.classic;
+  const T = THEME.text;
+  document.body.dataset.theme = THEMES[themeName] ? themeName : "classic";
+  const fontLink = document.createElement("link");
+  fontLink.rel = "stylesheet";
+  fontLink.href = `https://fonts.googleapis.com/css2?${THEME.fonts}&display=swap`;
+  document.head.appendChild(fontLink);
 
-  function star(ctx, x, y, r) {
-    ctx.beginPath();
-    for (let i = 0; i < 10; i++) {
-      const a = -Math.PI / 2 + (i * Math.PI) / 5;
-      const rr = i % 2 ? r * 0.45 : r;
-      ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
-    }
-    ctx.closePath();
-    ctx.fill();
-  }
-
-  function tree(ctx, x, y, r) {
-    ctx.beginPath();
-    ctx.moveTo(x, y - r);
-    ctx.lineTo(x + r * 0.7, y + r * 0.6);
-    ctx.lineTo(x - r * 0.7, y + r * 0.6);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillRect(x - r * 0.12, y + r * 0.6, r * 0.24, r * 0.3);
-  }
-
-  function roundRect(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-  }
-
-  // Draws a wrapped present filling a w×h canvas (in CSS px; ctx is pre-scaled)
-  function drawWrapping(ctx, w, h, paper, name, number) {
-    ctx.globalCompositeOperation = "source-over";
-
-    // paper
-    ctx.fillStyle = paper.bg;
-    ctx.fillRect(0, 0, w, h);
-
-    // motif
-    ctx.fillStyle = paper.motifColor;
-    const s = Math.max(w, h) / 9;
-    if (paper.motif === "stripes") {
-      ctx.save();
-      ctx.translate(w / 2, h / 2);
-      ctx.rotate(-Math.PI / 4);
-      for (let x = -h * 1.5; x < h * 1.5; x += s) ctx.fillRect(x, -h * 1.5, s / 2, h * 3);
-      ctx.restore();
-    } else {
-      let row = 0;
-      for (let y = -s / 2; y < h + s; y += s * 0.75, row++) {
-        for (let x = (row % 2) * (s / 2) - s / 2; x < w + s; x += s) {
-          if (paper.motif === "dots") { ctx.beginPath(); ctx.arc(x, y, s * 0.14, 0, Math.PI * 2); ctx.fill(); }
-          else if (paper.motif === "stars") star(ctx, x, y, s * 0.2);
-          else tree(ctx, x, y, s * 0.22);
-        }
-      }
-    }
-
-    // ribbon
-    const rw = w * 0.13;
-    const cx = w / 2, cy = h * 0.42;
-    const ribbon = (x, y, rwid, rhei, vertical) => {
-      const g = vertical ? ctx.createLinearGradient(x, 0, x + rwid, 0) : ctx.createLinearGradient(0, y, 0, y + rhei);
-      g.addColorStop(0, paper.ribbonDark);
-      g.addColorStop(0.25, paper.ribbon);
-      g.addColorStop(0.5, "#ffffffaa");
-      g.addColorStop(0.75, paper.ribbon);
-      g.addColorStop(1, paper.ribbonDark);
-      ctx.fillStyle = g;
-      ctx.fillRect(x, y, rwid, rhei);
-    };
-    ctx.shadowColor = "rgba(0,0,0,.3)"; ctx.shadowBlur = 8;
-    ribbon(cx - rw / 2, 0, rw, h, true);
-    ribbon(0, cy - rw / 2, w, rw, false);
-    ctx.shadowBlur = 0;
-
-    // bow
-    const b = w * 0.17;
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
-    // tails
-    ctx.fillStyle = paper.ribbonDark;
-    for (const dir of [-1, 1]) {
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(dir * b * 0.55, b * 1.2);
-      ctx.lineTo(dir * b * 0.3, b * 1.05);
-      ctx.lineTo(dir * b * 0.15, b * 1.25);
-      ctx.closePath();
-      ctx.fill();
-    }
-    // loops
-    for (const dir of [-1, 1]) {
-      ctx.fillStyle = paper.ribbon;
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.bezierCurveTo(dir * b * 0.5, -b * 1.1, dir * b * 1.45, -b * 0.6, dir * b * 1.1, b * 0.1);
-      ctx.bezierCurveTo(dir * b * 0.9, b * 0.45, dir * b * 0.4, b * 0.2, 0, 0);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = paper.ribbonDark;
-      ctx.beginPath();
-      ctx.moveTo(dir * b * 0.15, -b * 0.05);
-      ctx.bezierCurveTo(dir * b * 0.5, -b * 0.6, dir * b * 1.0, -b * 0.4, dir * b * 0.85, 0);
-      ctx.bezierCurveTo(dir * b * 0.6, b * 0.05, dir * b * 0.35, 0, dir * b * 0.15, -b * 0.05);
-      ctx.fill();
-      ctx.shadowBlur = 10;
-    }
-    // knot
-    ctx.fillStyle = paper.ribbon;
-    ctx.beginPath(); ctx.ellipse(0, 0, b * 0.28, b * 0.24, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-    ctx.fillStyle = "rgba(255,255,255,.35)";
-    ctx.beginPath(); ctx.ellipse(-b * 0.07, -b * 0.08, b * 0.1, b * 0.06, -0.4, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-
-    // gift tag hanging from the bow
-    const tw = w * 0.38, th = w * 0.17;
-    const tx = w * 0.06, ty = h * 0.62;
-    ctx.strokeStyle = "#fdf6e3"; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(cx - b * 0.2, cy + b * 0.2);
-    ctx.quadraticCurveTo(w * 0.2, h * 0.55, tx + tw * 0.15, ty + th * 0.3); ctx.stroke();
-    ctx.save();
-    ctx.translate(tx, ty);
-    ctx.rotate(-0.08);
-    ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
-    ctx.fillStyle = "#fdf6e3";
-    roundRect(ctx, 0, 0, tw, th, 8); ctx.fill();
-    ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-    ctx.fillStyle = paper.dark;
-    ctx.beginPath(); ctx.arc(tw * 0.12, th * 0.3, th * 0.07, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#5b1a12";
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    const fit = (txt, maxSize) => {
-      let size = maxSize;
-      do { ctx.font = `600 ${size}px Fredoka, system-ui, sans-serif`; size -= 1; }
-      while (ctx.measureText(txt).width > tw * 0.78 && size > 8);
-    };
-    fit(`To: ${name}`, th * 0.32);
-    ctx.fillText(`To: ${name}`, tw * 0.55, th * 0.38);
-    ctx.font = `400 ${th * 0.22}px Fredoka, system-ui, sans-serif`;
-    ctx.fillText(`#${number}`, tw * 0.55, th * 0.72);
-    ctx.restore();
-
-    // a little sheen so it looks like shiny paper
-    const sheen = ctx.createLinearGradient(0, 0, w, h);
-    sheen.addColorStop(0, "rgba(255,255,255,.18)");
-    sheen.addColorStop(0.45, "rgba(255,255,255,0)");
-    sheen.addColorStop(1, "rgba(0,0,0,.18)");
-    ctx.fillStyle = sheen;
-    ctx.fillRect(0, 0, w, h);
-  }
+  const initialOf = (p) => (p.initial || p.name.trim()[0] || "?").toUpperCase();
 
   // ---------- state ----------
   let person = null;
@@ -199,18 +47,23 @@
   }
 
   function buildPicker() {
-    $("#title").textContent = CFG.title || "Merry Christmas!";
-    $("#subtitle").textContent = CFG.subtitle || "";
+    $("#title").textContent = CFG.title || T.title;
+    $("#subtitle").textContent = CFG.subtitle || T.subtitle;
+    $("#who").textContent = T.who;
+    $("#back").textContent = T.back;
+    $("#rewrap").textContent = T.rewrap;
+    $("#hint").textContent = T.hint;
     const wrap = $("#names");
     wrap.innerHTML = "";
     for (const p of CFG.family) {
       const btn = document.createElement("button");
       btn.className = "name-btn";
       const n = p.presents.length;
-      btn.innerHTML = `<span class="emoji"></span><span class="label"></span><span class="count"></span>`;
-      btn.querySelector(".emoji").textContent = p.emoji || "🎁";
+      btn.innerHTML = `<span class="emoji"></span><span class="initial"></span><span class="label"></span><span class="count"></span>`;
+      btn.querySelector(".emoji").textContent = THEME.emoji ? p.emoji || "🎁" : "";
+      btn.querySelector(".initial").textContent = initialOf(p);
       btn.querySelector(".label").textContent = p.name;
-      btn.querySelector(".count").textContent = `${n} present${n === 1 ? "" : "s"}`;
+      btn.querySelector(".count").textContent = T.count(n);
       btn.addEventListener("click", () => openPerson(p));
       wrap.appendChild(btn);
     }
@@ -221,7 +74,7 @@
     person = p;
     $("#pick").hidden = true;
     $("#gifts").hidden = false;
-    $("#hello").textContent = `${p.emoji || "🎁"} ${p.name}`;
+    $("#hello").textContent = T.hello(p);
     const url = new URL(location.href);
     url.searchParams.set("for", p.name);
     history.replaceState(null, "", url);
@@ -262,8 +115,15 @@
     canvas.width = Math.round(rect.width * dpr);
     canvas.height = Math.round(rect.height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const paper = PAPERS[(CFG.family.indexOf(person) * 2 + index) % PAPERS.length];
-    drawWrapping(ctx, rect.width, rect.height, paper, person.name, index + 1);
+    ctx.save();
+    THEME.draw(ctx, rect.width, rect.height, {
+      name: person.name,
+      initial: initialOf(person),
+      number: index + 1,
+      paperIndex: CFG.family.indexOf(person) * 2 + index,
+      seed: `${person.name}/${index}`,
+    });
+    ctx.restore();
     scratch = { dpr, w: rect.width, h: rect.height, last: null, lastCheck: 0, done: false };
   }
 
@@ -275,15 +135,15 @@
     dots.innerHTML = "";
     person.presents.forEach((_, i) => {
       const d = document.createElement("button");
-      d.className = "dot" + (i === index ? " current" : "");
-      d.textContent = isRevealed(i) ? "✨" : "🎁";
+      d.className = "dot" + (i === index ? " current" : "") + (isRevealed(i) ? " open" : "");
+      d.textContent = THEME.emoji ? (isRevealed(i) ? "✨" : "🎁") : "";
       d.setAttribute("aria-label", `Present ${i + 1}`);
       d.addEventListener("click", () => show(i));
       dots.appendChild(d);
     });
     const opened = person.presents.filter((_, i) => isRevealed(i)).length;
     $("#counter").textContent =
-      opened === n ? (CFG.endMessage || "All unwrapped!") : `Present ${index + 1} of ${n} · ${opened} unwrapped`;
+      opened === n ? (CFG.endMessage || T.done) : T.counter(index, n, opened);
     $("#rewrap").hidden = opened === 0;
   }
 
@@ -295,6 +155,9 @@
 
   function scratchTo(p) {
     ctx.globalCompositeOperation = "destination-out";
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = "#000";
+    ctx.shadowColor = "transparent";
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
     ctx.lineWidth = BRUSH * 2;
@@ -402,7 +265,7 @@
   const cfx = cf.getContext("2d");
   let parts = [], cfRunning = false;
   function confetti(x, y) {
-    const colors = ["#ffd166", "#c8102e", "#1f7a4c", "#ffffff", "#ff8fab", "#4cc9f0"];
+    const colors = THEME.confetti;
     for (let i = 0; i < 140; i++) {
       const a = Math.random() * Math.PI * 2;
       const v = 4 + Math.random() * 9;
@@ -457,6 +320,7 @@
       }
       requestAnimationFrame(frame);
     }
+    if (!THEME.snow) return;
     addEventListener("resize", size);
     size(); frame();
   })();
@@ -466,6 +330,8 @@
   const wanted = new URLSearchParams(location.search).get("for");
   const match = wanted && CFG.family.find((p) => p.name.toLowerCase() === wanted.toLowerCase());
   const start = () => (match ? openPerson(match) : showPicker());
-  // wait for the fonts so the gift tag text uses them
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(start, start);
+  // wait (briefly) for the fonts so the gift tags are written in them
+  const fontsReady = new Promise((res) => fontLink.addEventListener("load", res, { once: true }))
+    .then(() => Promise.all(THEME.load.map((f) => document.fonts.load(f))));
+  Promise.race([fontsReady, new Promise((res) => setTimeout(res, 2500))]).then(start, start);
 })();

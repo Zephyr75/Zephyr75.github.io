@@ -9,8 +9,8 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="themes.css">
 </head>
 <body>
   <canvas id="snow" aria-hidden="true"></canvas>
@@ -20,14 +20,14 @@
   <main id="pick" class="screen">
     <h1 id="title" class="festive"></h1>
     <p id="subtitle" class="sub"></p>
-    <h2 class="who">Who are you?</h2>
+    <h2 id="who" class="who"></h2>
     <div id="names" class="names"></div>
   </main>
 
   <!-- Screen 2: the presents -->
   <main id="gifts" class="screen" hidden>
     <header class="bar">
-      <button id="back" class="ghost" aria-label="Choose another name">‹ Back</button>
+      <button id="back" class="ghost" aria-label="Choose another name"></button>
       <div id="hello" class="hello"></div>
       <span class="spacer"></span>
     </header>
@@ -37,7 +37,7 @@
         <div class="photo-bg"></div>
         <img class="photo" alt="Your present" draggable="false">
         <canvas class="wrap"></canvas>
-        <div class="hint"><span class="finger">👆</span><span>Scratch to unwrap!</span></div>
+        <div id="hint" class="hint"></div>
       </div>
       <p id="caption" class="caption"></p>
     </div>
@@ -48,13 +48,14 @@
       <button id="next" class="round" aria-label="Next present">›</button>
     </nav>
     <p id="counter" class="counter"></p>
-    <button id="rewrap" class="ghost small">🎀 Wrap them up again</button>
+    <button id="rewrap" class="ghost small"></button>
   </main>
 
   <!-- Full-screen photo -->
   <div id="lightbox" class="lightbox" hidden><img alt=""></div>
 
   <script src="presents.js"></script>
+  <script src="themes.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
