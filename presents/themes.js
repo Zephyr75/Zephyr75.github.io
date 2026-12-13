@@ -693,6 +693,303 @@
   }
 
   // ======================================================
+  //  THEME 4 · "A Long-Awaited Christmas" — woodcut print + Middle-earth
+  //  Three variations: awaited (cream), awaited-gold (green & gold), awaited-map
+  // ======================================================
+  const ELVISH = "t$7T z7T8t#8"; // "merry christmas" in Tengwar (Tengwar Annatar key bindings)
+  const TENGWAR = '"Tengwar Annatar"';
+
+  const cut = (x, fn) => { x.save(); x.globalCompositeOperation = "destination-out"; fn(); x.restore(); };
+
+  Object.assign(MOTIFS, {
+    ring(x, cx, cy, s) { // a plain gold band, seen at a slant
+      x.beginPath(); x.ellipse(cx, cy, s * 0.4, s * 0.27, -0.3, 0, Math.PI * 2); x.fill();
+      cut(x, () => {
+        x.beginPath(); x.ellipse(cx + s * 0.01, cy + s * 0.02, s * 0.29, s * 0.17, -0.3, 0, Math.PI * 2); x.fill();
+        x.lineWidth = s * 0.025; x.lineCap = "round";
+        x.beginPath(); x.ellipse(cx, cy, s * 0.35, s * 0.225, -0.3, Math.PI * 1.1, Math.PI * 1.55); x.stroke();
+      });
+    },
+    leaf(x, cx, cy, s) { // a leaf-shaped cloak brooch
+      x.save(); x.translate(cx, cy); x.rotate(-0.6);
+      x.beginPath(); x.moveTo(0, -s * 0.45);
+      x.bezierCurveTo(s * 0.28, -s * 0.25, s * 0.28, s * 0.2, 0, s * 0.38);
+      x.bezierCurveTo(-s * 0.28, s * 0.2, -s * 0.28, -s * 0.25, 0, -s * 0.45); x.fill();
+      x.fillRect(-s * 0.025, s * 0.34, s * 0.05, s * 0.14);
+      cut(x, () => {
+        x.lineWidth = s * 0.035; x.lineCap = "round";
+        x.beginPath(); x.moveTo(0, -s * 0.33); x.lineTo(0, s * 0.3); x.stroke();
+        for (let i = 0; i < 4; i++) {
+          const y = -s * 0.2 + i * s * 0.13;
+          x.beginPath(); x.moveTo(0, y + s * 0.06); x.lineTo(s * 0.14, y - s * 0.02); x.stroke();
+          x.beginPath(); x.moveTo(0, y + s * 0.06); x.lineTo(-s * 0.14, y - s * 0.02); x.stroke();
+        }
+      });
+      x.restore();
+    },
+    pipe(x, cx, cy, s) {
+      x.lineCap = "round";
+      x.beginPath();
+      x.moveTo(cx - s * 0.16, cy - s * 0.05); x.lineTo(cx - s * 0.13, cy + s * 0.18);
+      x.quadraticCurveTo(cx - s * 0.02, cy + s * 0.28, cx + s * 0.06, cy + s * 0.18);
+      x.lineTo(cx + s * 0.08, cy - s * 0.05); x.closePath(); x.fill();
+      x.lineWidth = s * 0.06;
+      x.beginPath(); x.moveTo(cx + s * 0.05, cy + s * 0.14); x.quadraticCurveTo(cx + s * 0.25, cy + s * 0.22, cx + s * 0.42, cy + s * 0.02); x.stroke();
+      x.lineWidth = s * 0.035;
+      x.beginPath(); x.moveTo(cx - s * 0.05, cy - s * 0.12);
+      x.bezierCurveTo(cx - s * 0.2, cy - s * 0.25, cx + s * 0.08, cy - s * 0.3, cx - s * 0.06, cy - s * 0.45); x.stroke();
+      x.beginPath(); x.arc(cx + s * 0.06, cy - s * 0.42, s * 0.05, 0, Math.PI * 1.5); x.stroke();
+    },
+    tankard(x, cx, cy, s) {
+      x.fillRect(cx - s * 0.2, cy - s * 0.18, s * 0.34, s * 0.48);
+      x.lineWidth = s * 0.07;
+      x.beginPath(); x.arc(cx + s * 0.16, cy + s * 0.06, s * 0.12, -Math.PI / 2, Math.PI / 2); x.stroke();
+      for (const [dx, r] of [[-0.14, 0.09], [-0.03, 0.11], [0.09, 0.09]]) { x.beginPath(); x.arc(cx + dx * s, cy - s * 0.2, r * s, 0, Math.PI * 2); x.fill(); }
+      cut(x, () => { for (const dx of [-0.1, 0.0, 0.1]) x.fillRect(cx + dx * s - s * 0.015, cy - s * 0.04, s * 0.03, s * 0.28); });
+    },
+    mountain(x, cx, cy, s) {
+      x.beginPath(); x.moveTo(cx - s * 0.48, cy + s * 0.3); x.lineTo(cx - s * 0.05, cy - s * 0.4); x.lineTo(cx + s * 0.18, cy - s * 0.05);
+      x.lineTo(cx + s * 0.28, cy - s * 0.18); x.lineTo(cx + s * 0.5, cy + s * 0.3); x.closePath(); x.fill();
+      cut(x, () => {
+        x.beginPath(); x.moveTo(cx - s * 0.2, cy - s * 0.15); x.lineTo(cx - s * 0.05, cy - s * 0.36); x.lineTo(cx + s * 0.08, cy - s * 0.17);
+        x.lineTo(cx + s * 0.02, cy - s * 0.2); x.lineTo(cx - s * 0.06, cy - s * 0.12); x.lineTo(cx - s * 0.12, cy - s * 0.19); x.closePath(); x.fill();
+        x.lineWidth = s * 0.025;
+        for (let i = 0; i < 4; i++) { x.beginPath(); x.moveTo(cx + s * (0.05 + i * 0.08), cy - s * 0.02 + i * s * 0.04); x.lineTo(cx + s * (0.1 + i * 0.08), cy + s * 0.25); x.stroke(); }
+      });
+    },
+    sword(x, cx, cy, s) {
+      x.save(); x.translate(cx, cy); x.rotate(0.5);
+      x.beginPath(); x.moveTo(0, -s * 0.48); x.lineTo(s * 0.05, -s * 0.38); x.lineTo(s * 0.045, s * 0.12); x.lineTo(-s * 0.045, s * 0.12); x.lineTo(-s * 0.05, -s * 0.38); x.closePath(); x.fill();
+      x.fillRect(-s * 0.17, s * 0.12, s * 0.34, s * 0.05);
+      x.fillRect(-s * 0.03, s * 0.17, s * 0.06, s * 0.2);
+      x.beginPath(); x.arc(0, s * 0.4, s * 0.05, 0, Math.PI * 2); x.fill();
+      cut(x, () => { x.lineWidth = s * 0.015; x.beginPath(); x.moveTo(0, -s * 0.36); x.lineTo(0, s * 0.08); x.stroke(); });
+      x.restore();
+    },
+    lantern(x, cx, cy, s) {
+      x.lineWidth = s * 0.04;
+      x.beginPath(); x.arc(cx, cy - s * 0.38, s * 0.07, 0, Math.PI * 2); x.stroke();
+      x.beginPath(); x.moveTo(cx - s * 0.12, cy - s * 0.3); x.lineTo(cx + s * 0.12, cy - s * 0.3); x.lineTo(cx + s * 0.2, cy - s * 0.2); x.lineTo(cx - s * 0.2, cy - s * 0.2); x.closePath(); x.fill();
+      x.fillRect(cx - s * 0.18, cy - s * 0.2, s * 0.36, s * 0.46);
+      x.fillRect(cx - s * 0.22, cy + s * 0.26, s * 0.44, s * 0.07);
+      cut(x, () => {
+        x.fillRect(cx - s * 0.13, cy - s * 0.14, s * 0.26, s * 0.34);
+      });
+      x.fillRect(cx - s * 0.015, cy - s * 0.14, s * 0.03, s * 0.34);
+      x.beginPath(); x.moveTo(cx - s * 0.06, cy + s * 0.12); x.quadraticCurveTo(cx - s * 0.06, cy - s * 0.02, cx, cy - s * 0.08); x.quadraticCurveTo(cx + s * 0.06, cy - s * 0.02, cx + s * 0.06, cy + s * 0.12); x.closePath(); x.fill();
+    },
+    acorn(x, cx, cy, s) {
+      x.beginPath(); x.ellipse(cx, cy + s * 0.08, s * 0.18, s * 0.25, 0, 0, Math.PI * 2); x.fill();
+      x.beginPath(); x.ellipse(cx, cy - s * 0.1, s * 0.24, s * 0.13, 0, Math.PI, 0); x.lineTo(cx + s * 0.24, cy - s * 0.06); x.lineTo(cx - s * 0.24, cy - s * 0.06); x.fill();
+      x.fillRect(cx - s * 0.02, cy - s * 0.32, s * 0.04, s * 0.12);
+      cut(x, () => { x.lineWidth = s * 0.02;
+        for (let i = -2; i <= 2; i++) { x.beginPath(); x.moveTo(cx + i * s * 0.08 - s * 0.05, cy - s * 0.18); x.lineTo(cx + i * s * 0.08 + s * 0.05, cy - s * 0.07); x.stroke(); }
+        x.beginPath(); x.moveTo(cx - s * 0.24, cy - s * 0.055); x.lineTo(cx + s * 0.24, cy - s * 0.055); x.stroke();
+      });
+    },
+    candle(x, cx, cy, s) {
+      x.fillRect(cx - s * 0.08, cy - s * 0.1, s * 0.16, s * 0.42);
+      x.fillRect(cx - s * 0.18, cy + s * 0.3, s * 0.36, s * 0.06);
+      x.beginPath(); x.moveTo(cx, cy - s * 0.42); x.quadraticCurveTo(cx + s * 0.1, cy - s * 0.22, cx, cy - s * 0.16); x.quadraticCurveTo(cx - s * 0.1, cy - s * 0.22, cx, cy - s * 0.42); x.fill();
+      cut(x, () => { x.fillRect(cx - s * 0.04, cy - s * 0.06, s * 0.025, s * 0.3); });
+    },
+    elvish(x, cx, cy, s) {
+      x.font = `${s * 0.3}px ${TENGWAR}`;
+      x.textAlign = "center"; x.textBaseline = "middle";
+      x.fillText(ELVISH, cx, cy);
+    },
+  });
+
+  const AWAITED = {
+    awaited: {
+      paper: "#f1e6cc", inks: { red: "#b2382c", green: "#26402f", gold: "#b8862b" },
+      twine: { base: "#f4ede0", stripes: ["#b2382c", "#f4ede0"] },
+      sets: [
+        [["tree", "green"], ["ring", "gold"], ["mushroom", "red"], ["door", "green"], ["star", "red"], ["leaf", "green"], ["pipe", "red"], ["holly", "green"]],
+        [["mountain", "green"], ["candle", "red"], ["acorn", "green"], ["ring", "gold"], ["lantern", "red"], ["tree", "green"], ["tankard", "red"], ["star", "gold"]],
+        [["sword", "green"], ["star", "red"], ["door", "red"], ["leaf", "green"], ["ring", "gold"], ["mushroom", "red"], ["sprig", "green"], ["pipe", "green"]],
+      ],
+      tag: { paper: "#f7f0de", ink: "#26402f", ring: "#b2382c", hole: "#5a3a2a", string: "#b2382c", border: "#b2382c" },
+    },
+    "awaited-gold": {
+      paper: "#1f3528", inks: { cream: "#efe3c6", gold: "#c9a14a", red: "#b2382c" },
+      twine: { base: "#d9bd7c", dark: "rgba(80,55,10,.6)", light: "rgba(255,240,200,.45)" },
+      sets: [
+        [["tree", "cream"], ["ring", "gold"], ["star", "gold"], ["door", "cream"], ["leaf", "gold"], ["mushroom", "red"], ["lantern", "cream"], ["holly", "cream"]],
+        [["mountain", "cream"], ["star", "gold"], ["candle", "cream"], ["ring", "gold"], ["acorn", "cream"], ["pipe", "gold"], ["tree", "cream"], ["star", "red"]],
+      ],
+      tag: { paper: "#efe3c6", ink: "#1f3528", ring: "#c9a14a", hole: "#3a2a1a", string: "#d9bd7c", border: "#c9a14a" },
+      seal: ["#8c1c1c", "#5e0f10", "#b3392f"],
+    },
+  };
+  MOTIFS.holly = (x, cx, cy, s) => { // printed holly: two leaves, three berries
+    for (const a of [-0.5, 0.5 + Math.PI]) {
+      x.save(); x.translate(cx, cy); x.rotate(a);
+      x.beginPath(); x.moveTo(0, 0);
+      x.bezierCurveTo(s * 0.12, -s * 0.18, s * 0.32, -s * 0.16, s * 0.42, 0);
+      x.bezierCurveTo(s * 0.32, s * 0.16, s * 0.12, s * 0.18, 0, 0); x.fill();
+      x.restore();
+    }
+    cut(x, () => { for (const [dx, dy] of [[0, -0.07], [0.07, 0.04], [-0.07, 0.05]]) { x.beginPath(); x.arc(cx + dx * s, cy + dy * s, s * 0.075, 0, Math.PI * 2); x.fill(); } });
+    for (const [dx, dy] of [[0, -0.07], [0.07, 0.04], [-0.07, 0.05]]) { x.beginPath(); x.arc(cx + dx * s, cy + dy * s, s * 0.05, 0, Math.PI * 2); x.fill(); }
+  };
+
+  function printMotifs(ctx, w, h, r, inks, set, scale, wear) {
+    const L = {};
+    for (const [k, c] of Object.entries(inks)) { L[k] = layer(w, h); L[k].x.fillStyle = L[k].x.strokeStyle = c; }
+    const s = w / scale;
+    let row = 0;
+    for (let y = s * 0.45; y < h + s; y += s * 0.95, row++) {
+      let col = 0;
+      for (let x = (row % 2 ? s * 0.5 : 0) + s * 0.25; x < w + s; x += s, col++) {
+        const [motif, color] = set[(col + row * 3) % set.length];
+        const t = L[color];
+        t.x.save();
+        t.x.translate(x + (r() - 0.5) * 4, y + (r() - 0.5) * 4);
+        t.x.rotate((r() - 0.5) * 0.25);
+        MOTIFS[motif](t.x, 0, 0, s * 0.66);
+        t.x.restore();
+      }
+    }
+    let shift = 0;
+    for (const k of Object.keys(inks)) {
+      roughen(L[k].x, w, h, r, wear);
+      ctx.save(); ctx.globalAlpha = 0.93;
+      ctx.drawImage(L[k].c, shift * 1.2, -shift * 0.8, w, h);
+      ctx.restore();
+      shift++;
+    }
+  }
+
+  // the ring, hung on the string where it's knotted
+  function hangingRing(ctx, x, y, R) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = R * 0.4; ctx.shadowOffsetY = R * 0.15;
+    const g = ctx.createLinearGradient(-R, -R, R, R);
+    g.addColorStop(0, "#f7dc8a"); g.addColorStop(0.35, "#c99a33"); g.addColorStop(0.6, "#8a6418"); g.addColorStop(0.85, "#e8c66a"); g.addColorStop(1, "#9c7320");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, R, R * 0.92, 0.2, 0, Math.PI * 2);
+    ctx.ellipse(0, R * 0.02, R * 0.74, R * 0.66, 0.2, 0, Math.PI * 2, true);
+    ctx.fill("evenodd");
+    ctx.shadowColor = "transparent";
+    ctx.strokeStyle = "rgba(255,250,220,.75)"; ctx.lineWidth = R * 0.06; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.ellipse(0, 0, R * 0.87, R * 0.8, 0.2, Math.PI * 1.05, Math.PI * 1.45); ctx.stroke();
+    ctx.restore();
+  }
+
+  function elvishFrame(ctx, w, h, color, size) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.font = `${size}px ${TENGWAR}`;
+    ctx.textBaseline = "middle";
+    const unit = ctx.measureText(ELVISH + "  ").width;
+    const side = (len) => { let t = ""; while (ctx.measureText(t).width < len) t += ELVISH + "  "; return t; };
+    const m = size * 1.1;
+    const edges = [[0, m, 0, w], [w - m, 0, Math.PI / 2, h], [w, h - m, Math.PI, w], [m, h, -Math.PI / 2, h]];
+    for (const [x, y, a, len] of edges) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(a);
+      ctx.beginPath(); ctx.rect(m * 1.25, -m, len - m * 2.5, m * 2); ctx.clip();
+      ctx.fillText(side(len), m * 1.4, 0);
+      ctx.restore();
+    }
+    for (const [x, y] of [[m, m], [w - m, m], [w - m, h - m], [m, h - m]]) MOTIFS.star(ctx, x, y, m * 1.5);
+    ctx.restore();
+  }
+
+  function mapPrint(ctx, w, h, r, ink, accent) {
+    const L = layer(w, h), A = layer(w, h);
+    const x = L.x, a = A.x;
+    x.fillStyle = x.strokeStyle = ink;
+    a.fillStyle = a.strokeStyle = accent;
+    // mountain range across the top
+    for (let i = 0; i < 6; i++) MOTIFS.mountain(x, w * (0.18 + i * 0.12) + (r() - 0.5) * 10, h * (0.2 + (i % 2) * 0.05), w * (0.16 + r() * 0.06));
+    // forests
+    for (let i = 0; i < 16; i++) MOTIFS.tree(x, w * (0.12 + r() * 0.3), h * (0.6 + r() * 0.25), w * 0.07);
+    for (let i = 0; i < 10; i++) MOTIFS.tree(x, w * (0.62 + r() * 0.25), h * (0.45 + r() * 0.15), w * 0.06);
+    // river
+    x.lineWidth = w * 0.018; x.lineCap = "round";
+    x.beginPath(); x.moveTo(w * 0.95, h * 0.28);
+    x.bezierCurveTo(w * 0.7, h * 0.4, w * 0.75, h * 0.62, w * 0.5, h * 0.7);
+    x.bezierCurveTo(w * 0.35, h * 0.75, w * 0.45, h * 0.92, w * 0.3, h * 1.02); x.stroke();
+    cut(x, () => { x.lineWidth = w * 0.005; x.setLineDash([6, 6]);
+      x.beginPath(); x.moveTo(w * 0.95, h * 0.28); x.bezierCurveTo(w * 0.7, h * 0.4, w * 0.75, h * 0.62, w * 0.5, h * 0.7);
+      x.bezierCurveTo(w * 0.35, h * 0.75, w * 0.45, h * 0.92, w * 0.3, h * 1.02); x.stroke(); });
+    // home, and the dotted road to the mountain
+    MOTIFS.door(a, w * 0.8, h * 0.66, w * 0.16);
+    a.lineWidth = w * 0.012; a.setLineDash([2, 9]); a.lineCap = "round";
+    a.beginPath(); a.moveTo(w * 0.74, h * 0.62);
+    a.bezierCurveTo(w * 0.55, h * 0.58, w * 0.45, h * 0.5, w * 0.62, h * 0.42);
+    a.bezierCurveTo(w * 0.75, h * 0.36, w * 0.66, h * 0.3, w * 0.66, h * 0.27); a.stroke(); a.setLineDash([]);
+    MOTIFS.star(a, w * 0.66, h * 0.25, w * 0.09);
+    // compass
+    const cx = w * 0.84, cy = h * 0.84, R = w * 0.075;
+    a.lineWidth = 1.6; a.beginPath(); a.arc(cx, cy, R, 0, Math.PI * 2); a.stroke();
+    for (let i = 0; i < 8; i++) {
+      const ang = (i * Math.PI) / 4 - Math.PI / 2, len = i % 2 ? R * 0.7 : R * 1.3;
+      a.beginPath(); a.moveTo(cx + Math.cos(ang) * len, cy + Math.sin(ang) * len);
+      a.lineTo(cx + Math.cos(ang + 0.4) * R * 0.2, cy + Math.sin(ang + 0.4) * R * 0.2);
+      a.lineTo(cx + Math.cos(ang - 0.4) * R * 0.2, cy + Math.sin(ang - 0.4) * R * 0.2); a.closePath(); a.fill();
+    }
+    roughen(x, w, h, r, 2200); roughen(a, w, h, r, 900);
+    ctx.save(); ctx.globalAlpha = 0.9;
+    ctx.drawImage(L.c, 0, 0, w, h); ctx.drawImage(A.c, 1.5, -1, w, h);
+    ctx.restore();
+  }
+
+  function drawAwaited(ctx, w, h, g, variant) {
+    const r = rng(g.seed);
+    const V = AWAITED[variant] || AWAITED.awaited;
+    ctx.fillStyle = variant === "awaited-map" ? "#f1e6cc" : V.paper;
+    ctx.fillRect(0, 0, w, h);
+    const dark = variant === "awaited-gold";
+    fibres(ctx, w, h, r, 500, dark ? ["rgba(0,0,0,.25)", "rgba(255,255,255,.06)"] : ["rgba(120,90,40,.12)", "rgba(255,255,255,.3)"], 10);
+    blotches(ctx, w, h, r, 3, dark ? "rgba(0,0,0,.25)" : "rgba(150,110,50,.1)");
+
+    if (variant === "awaited-map") {
+      mapPrint(ctx, w, h, r, "#26402f", "#b2382c");
+      elvishFrame(ctx, w, h, "#26402f", Math.max(12, w * 0.045));
+    } else {
+      const sets = V.sets;
+      printMotifs(ctx, w, h, r, V.inks, sets[g.paperIndex % sets.length], 4.2, dark ? 1800 : 2600);
+    }
+    vignette(ctx, w, h, dark ? 0.35 : 0.12);
+
+    const kx = w * 0.5, ky = h * 0.43;
+    const tw = variant === "awaited-gold"
+      ? { width: Math.max(3.5, w * 0.012), ...V.twine }
+      : { width: Math.max(3, w * 0.011), base: "#f4ede0", stripes: ["#b2382c", "#f4ede0"], light: "rgba(255,255,255,.3)", wobble: 1 };
+    cord(ctx, kx - 4, -10, kx + 3, h + 10, tw, r);
+    cord(ctx, kx + 5, -10, kx - 2, h + 10, tw, r);
+    cord(ctx, -10, ky - 3, w + 10, ky + 4, tw, r);
+    cord(ctx, -10, ky + 5, w + 10, ky - 1, tw, r);
+    cordBow(ctx, kx, ky, w * 0.11, tw, r);
+
+    if (variant === "awaited-gold") {
+      holly(ctx, kx - w * 0.05, ky - h * 0.02, w * 0.19, -0.5, {
+        leaf: "#2c4a2a", leafDark: "#132a10", leafLight: "#4a7040", berry: "#8f1414", berryLight: "#e0473b",
+      });
+      waxSeal(ctx, kx + w * 0.015, ky + w * 0.01, w * 0.095, {
+        color: V.seal[0], dark: V.seal[1], light: V.seal[2], letter: g.initial, font: '"IM Fell English", Georgia, serif',
+      }, r);
+    } else {
+      // the ring, threaded on the string
+      ctx.save(); ctx.strokeStyle = "#b2382c"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(kx + 2, ky + 4); ctx.quadraticCurveTo(kx + w * 0.1, ky + w * 0.08, kx + w * 0.14, ky + w * 0.13); ctx.stroke();
+      ctx.restore();
+      hangingRing(ctx, kx + w * 0.145, ky + w * 0.18, w * 0.065);
+    }
+
+    const T = V.tag || AWAITED.awaited.tag;
+    tag(ctx, kx - w * 0.02, ky + w * 0.05, w * 0.08, h * 0.64, w * 0.48, w * 0.21, -0.07 + r() * 0.06, {
+      ...T,
+      font: '"IM Fell English", Georgia, serif', weight: "italic", line1: `for ${g.name}`,
+      font2: TENGWAR, line2: ELVISH,
+    }, r);
+  }
+
+  // ======================================================
   //  The original bright look
   // ======================================================
   const PAPERS = [
@@ -790,6 +1087,66 @@
         hello: (p) => `For ${p.name}`,
         hint: "Scratch to unwrap",
         back: "← names",
+        counter: (i, n, opened) => `No. ${i + 1} of ${n} · ${opened} unwrapped`,
+        done: "All unwrapped! See you very soon.",
+        rewrap: "wrap them up again",
+      },
+    },
+    awaited: {
+      fonts: "family=IM+Fell+English:ital@0;1&family=Alegreya:ital@0;1&family=Alegreya+SC:wght@700;800",
+      load: ['italic 32px "IM Fell English"', '32px "IM Fell English"', '800 32px "Alegreya SC"', '20px "Alegreya"', '30px "Tengwar Annatar"'],
+      draw: (c, w, h, g) => drawAwaited(c, w, h, g, "awaited"),
+      snow: false,
+      confetti: ["#b2382c", "#26402f", "#b8862b", "#f1e6cc"],
+      text: {
+        title: "A Long-Awaited Christmas",
+        subtitle: "Your presents are waiting at home. You may unwrap them here first, just this once.",
+        elvish: ELVISH,
+        who: "Who's knocking?",
+        count: (n) => `${n} present${n === 1 ? "" : "s"}`,
+        hello: (p) => `for ${p.name}`,
+        hint: "Scratch to unwrap",
+        back: "← doors",
+        counter: (i, n, opened) => `No. ${i + 1} of ${n} · ${opened} unwrapped`,
+        done: "All unwrapped! See you very soon.",
+        rewrap: "wrap them up again",
+      },
+    },
+    "awaited-gold": {
+      fonts: "family=IM+Fell+English:ital@0;1&family=Alegreya:ital@0;1&family=Alegreya+SC:wght@700;800",
+      load: ['italic 32px "IM Fell English"', '32px "IM Fell English"', '800 32px "Alegreya SC"', '20px "Alegreya"', '30px "Tengwar Annatar"'],
+      draw: (c, w, h, g) => drawAwaited(c, w, h, g, "awaited-gold"),
+      snow: true,
+      confetti: ["#c9a14a", "#efe3c6", "#b2382c"],
+      text: {
+        title: "A Long-Awaited Christmas",
+        subtitle: "Your presents are waiting at home. You may unwrap them here first, just this once.",
+        elvish: ELVISH,
+        who: "Who's knocking?",
+        count: (n) => `${n} present${n === 1 ? "" : "s"}`,
+        hello: (p) => `for ${p.name}`,
+        hint: "Scratch to unwrap",
+        back: "← doors",
+        counter: (i, n, opened) => `No. ${i + 1} of ${n} · ${opened} unwrapped`,
+        done: "All unwrapped! See you very soon.",
+        rewrap: "wrap them up again",
+      },
+    },
+    "awaited-map": {
+      fonts: "family=IM+Fell+English:ital@0;1&family=Alegreya:ital@0;1&family=Alegreya+SC:wght@700;800",
+      load: ['italic 32px "IM Fell English"', '32px "IM Fell English"', '800 32px "Alegreya SC"', '20px "Alegreya"', '30px "Tengwar Annatar"'],
+      draw: (c, w, h, g) => drawAwaited(c, w, h, g, "awaited-map"),
+      snow: false,
+      confetti: ["#b2382c", "#26402f", "#c9a14a", "#f1e6cc"],
+      text: {
+        title: "A Long-Awaited Christmas",
+        subtitle: "Your presents are waiting at home. You may unwrap them here first, just this once.",
+        elvish: ELVISH,
+        who: "Who's knocking?",
+        count: (n) => `${n} present${n === 1 ? "" : "s"}`,
+        hello: (p) => `for ${p.name}`,
+        hint: "Scratch to unwrap",
+        back: "← doors",
         counter: (i, n, opened) => `No. ${i + 1} of ${n} · ${opened} unwrapped`,
         done: "All unwrapped! See you very soon.",
         rewrap: "wrap them up again",
