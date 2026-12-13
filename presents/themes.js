@@ -905,26 +905,20 @@
     a.fillStyle = a.strokeStyle = accent;
     // mountain range across the top
     for (let i = 0; i < 6; i++) MOTIFS.mountain(x, w * (0.18 + i * 0.12) + (r() - 0.5) * 10, h * (0.2 + (i % 2) * 0.05), w * (0.16 + r() * 0.06));
-    // forests
-    for (let i = 0; i < 16; i++) MOTIFS.tree(x, w * (0.12 + r() * 0.3), h * (0.6 + r() * 0.25), w * 0.07);
-    for (let i = 0; i < 10; i++) MOTIFS.tree(x, w * (0.62 + r() * 0.25), h * (0.45 + r() * 0.15), w * 0.06);
-    // river
-    x.lineWidth = w * 0.018; x.lineCap = "round";
-    x.beginPath(); x.moveTo(w * 0.95, h * 0.28);
-    x.bezierCurveTo(w * 0.7, h * 0.4, w * 0.75, h * 0.62, w * 0.5, h * 0.7);
-    x.bezierCurveTo(w * 0.35, h * 0.75, w * 0.45, h * 0.92, w * 0.3, h * 1.02); x.stroke();
-    cut(x, () => { x.lineWidth = w * 0.005; x.setLineDash([6, 6]);
-      x.beginPath(); x.moveTo(w * 0.95, h * 0.28); x.bezierCurveTo(w * 0.7, h * 0.4, w * 0.75, h * 0.62, w * 0.5, h * 0.7);
-      x.bezierCurveTo(w * 0.35, h * 0.75, w * 0.45, h * 0.92, w * 0.3, h * 1.02); x.stroke(); });
-    // home, and the dotted road to the mountain
-    MOTIFS.door(a, w * 0.8, h * 0.66, w * 0.16);
+    // woods: a large one on the left, a small copse by home
+    const woods = [[0.14, 0.5], [0.22, 0.53], [0.3, 0.5], [0.38, 0.54], [0.18, 0.58], [0.27, 0.6], [0.35, 0.61], [0.12, 0.61],
+                   [0.62, 0.68], [0.68, 0.72], [0.6, 0.76]];
+    for (const [tx, ty] of woods) MOTIFS.tree(x, w * (tx + (r() - 0.5) * 0.02), h * (ty + (r() - 0.5) * 0.015), w * 0.075);
+    // home, and one road winding up to the mountain
+    const home = [w * 0.82, h * 0.72], peak = [w * 0.7, h * 0.27];
+    MOTIFS.door(a, home[0], home[1], w * 0.16);
     a.lineWidth = w * 0.012; a.setLineDash([2, 9]); a.lineCap = "round";
-    a.beginPath(); a.moveTo(w * 0.74, h * 0.62);
-    a.bezierCurveTo(w * 0.55, h * 0.58, w * 0.45, h * 0.5, w * 0.62, h * 0.42);
-    a.bezierCurveTo(w * 0.75, h * 0.36, w * 0.66, h * 0.3, w * 0.66, h * 0.27); a.stroke(); a.setLineDash([]);
-    MOTIFS.star(a, w * 0.66, h * 0.25, w * 0.09);
+    a.beginPath(); a.moveTo(home[0], home[1] - w * 0.08);
+    a.bezierCurveTo(w * 0.9, h * 0.55, w * 0.66, h * 0.48, w * 0.78, h * 0.38);
+    a.quadraticCurveTo(w * 0.84, h * 0.32, peak[0] + w * 0.03, peak[1] + h * 0.03); a.stroke(); a.setLineDash([]);
+    MOTIFS.star(a, peak[0], peak[1], w * 0.09);
     // compass
-    const cx = w * 0.84, cy = h * 0.84, R = w * 0.075;
+    const cx = w * 0.14, cy = h * 0.32, R = w * 0.065;
     a.lineWidth = 1.6; a.beginPath(); a.arc(cx, cy, R, 0, Math.PI * 2); a.stroke();
     for (let i = 0; i < 8; i++) {
       const ang = (i * Math.PI) / 4 - Math.PI / 2, len = i % 2 ? R * 0.7 : R * 1.3;
@@ -973,7 +967,7 @@
       waxSeal(ctx, kx + w * 0.015, ky + w * 0.01, w * 0.095, {
         color: V.seal[0], dark: V.seal[1], light: V.seal[2], letter: g.initial, font: '"IM Fell English", Georgia, serif',
       }, r);
-    } else {
+    } else if (variant !== "awaited-map") {
       // the ring, threaded on the string
       ctx.save(); ctx.strokeStyle = "#b2382c"; ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.moveTo(kx + 2, ky + 4); ctx.quadraticCurveTo(kx + w * 0.1, ky + w * 0.08, kx + w * 0.14, ky + w * 0.13); ctx.stroke();

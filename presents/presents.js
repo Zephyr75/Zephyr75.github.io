@@ -4,9 +4,8 @@
 //  Each present is a picture in the img/ folder plus an optional caption.
 // ============================================================
 window.PRESENTS = {
-  title: "Merry Christmas!",
-  subtitle: "Your presents are waiting at home… but you can unwrap them now",
-  endMessage: "All unwrapped! See you very soon ❤️",
+  // look of the page: "awaited-map" (also: awaited, awaited-gold, woodcut, hill, shire, classic)
+  theme: "awaited-map",
 
   family: [
     {
