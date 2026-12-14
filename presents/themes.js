@@ -1142,11 +1142,13 @@
       twine: { stripes: [INK.green, "#f4ede0"], base: "#f4ede0" }, knot: [0.55, 0.36] },
   ];
 
-  // each person gets the five papers in their own shuffled order (the same order on every visit);
+  // each person gets the five papers in their own shuffled order (the same order on every visit),
+  // and always at least one map (the best one) somewhere among their presents;
   // past five presents it shuffles again, never repeating a paper twice in a row
   const ORDERS = {};
-  function paperOrder(name) {
-    if (ORDERS[name]) return ORDERS[name];
+  function paperOrder(name, total) {
+    const key = `${name}/${total}`;
+    if (ORDERS[key]) return ORDERS[key];
     const r = rng(`${name}/papers`), out = [];
     while (out.length < 60) {
       const deck = MAP_DESIGNS.map((_, i) => i);
@@ -1154,12 +1156,15 @@
       if (out.length && deck[0] === out[out.length - 1]) deck.push(deck.shift());
       out.push(...deck);
     }
-    return (ORDERS[name] = out);
+    // the map is design 0: if it would only come after their last present, swap it in
+    const n = Math.max(1, Math.min(total || 5, 5)), m = out.indexOf(0);
+    if (m >= n) { const k = (r() * n) | 0; [out[k], out[m]] = [out[m], out[k]]; }
+    return (ORDERS[key] = out);
   }
 
   function drawMapTheme(ctx, w, h, g) {
     const r = rng(g.seed);
-    const D = MAP_DESIGNS[paperOrder(g.name)[(g.number - 1) % 60]];
+    const D = MAP_DESIGNS[paperOrder(g.name, g.total)[(g.number - 1) % 60]];
     const dark = D.paper === "#22392b" || D.paper === "#a93a2e";
     ctx.fillStyle = D.paper;
     ctx.fillRect(0, 0, w, h);

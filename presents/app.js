@@ -121,6 +121,7 @@
       name: person.name,
       initial: initialOf(person),
       number: index + 1,
+      total: person.presents.length,
       paperIndex: CFG.family.indexOf(person) * 2 + index,
       seed: `${person.name}/${index}`,
     });
