@@ -987,16 +987,44 @@
   //  THEME 4c · the live "map" theme: five different wrapping papers,
   //  every picture on them is a game-icons.net icon (see icons.js)
   // ======================================================
+  // icons.js holds plain absolute M/L/C/Q/Z paths; they are drawn with ordinary canvas calls
+  // (no Path2D), because some phone browsers garbled the cached Path2D shapes.
   const PATHS = {};
+  function iconOps(name) {
+    if (PATHS[name]) return PATHS[name];
+    return (PATHS[name] = ICONS[name].map((d) => {
+      const ops = [];
+      const t = d.match(/[MLCQZ]|-?[\d.]+(?:e-?\d+)?/g);
+      let cmd = "M";
+      for (let i = 0; i < t.length;) {
+        if (/[MLCQZ]/.test(t[i])) cmd = t[i++];
+        const n = { M: 2, L: 2, C: 6, Q: 4, Z: 0 }[cmd];
+        ops.push([cmd, t.slice(i, i + n).map(Number)]);
+        i += n;
+        if (cmd === "M") cmd = "L";
+        if (cmd === "Z") cmd = "M";
+      }
+      return ops;
+    }));
+  }
   function icon(x, name, cx, cy, s, rot = 0) {
     if (!window.ICONS || !ICONS[name]) return;
-    if (!PATHS[name]) PATHS[name] = ICONS[name].map((d) => new Path2D(d));
     x.save();
     x.translate(cx, cy);
     if (rot) x.rotate(rot);
     x.scale(s / 512, s / 512);
     x.translate(-256, -256);
-    for (const p of PATHS[name]) x.fill(p);
+    for (const ops of iconOps(name)) {
+      x.beginPath();
+      for (const [c, a] of ops) {
+        if (c === "M") x.moveTo(a[0], a[1]);
+        else if (c === "L") x.lineTo(a[0], a[1]);
+        else if (c === "C") x.bezierCurveTo(a[0], a[1], a[2], a[3], a[4], a[5]);
+        else if (c === "Q") x.quadraticCurveTo(a[0], a[1], a[2], a[3]);
+        else x.closePath();
+      }
+      x.fill();
+    }
     x.restore();
   }
 
@@ -1090,7 +1118,7 @@
       L.green.x.fillText(t, 0, 0);
       L.green.x.restore();
     }
-    for (let i = 0; i < 14; i++) icon(L.red.x, i % 3 ? "polar-star" : "pine-tree", r() * w, r() * h, w * (0.05 + r() * 0.03));
+    for (let i = 0; i < 9; i++) icon(L.red.x, "polar-star", r() * w, r() * h, w * (0.07 + r() * 0.03));
     pressInk(ctx, L, w, h, r, 1200);
   }
 
@@ -1113,9 +1141,24 @@
       twine: { stripes: [INK.green, "#f4ede0"], base: "#f4ede0" }, knot: [0.55, 0.36] },
   ];
 
+  // each person gets the five papers in their own shuffled order (the same order on every visit);
+  // past five presents it shuffles again, never repeating a paper twice in a row
+  const ORDERS = {};
+  function paperOrder(name) {
+    if (ORDERS[name]) return ORDERS[name];
+    const r = rng(`${name}/papers`), out = [];
+    while (out.length < 60) {
+      const deck = MAP_DESIGNS.map((_, i) => i);
+      for (let i = deck.length - 1; i > 0; i--) { const j = (r() * (i + 1)) | 0; [deck[i], deck[j]] = [deck[j], deck[i]]; }
+      if (out.length && deck[0] === out[out.length - 1]) deck.push(deck.shift());
+      out.push(...deck);
+    }
+    return (ORDERS[name] = out);
+  }
+
   function drawMapTheme(ctx, w, h, g) {
     const r = rng(g.seed);
-    const D = MAP_DESIGNS[g.paperIndex % MAP_DESIGNS.length];
+    const D = MAP_DESIGNS[paperOrder(g.name)[(g.number - 1) % 60]];
     const dark = D.paper === "#22392b" || D.paper === "#a93a2e";
     ctx.fillStyle = D.paper;
     ctx.fillRect(0, 0, w, h);
