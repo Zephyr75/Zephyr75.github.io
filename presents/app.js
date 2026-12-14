@@ -34,7 +34,7 @@
 
   const card = $("#card");
   const canvas = card.querySelector(".wrap");
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true }); // software canvas, see themes.js layer()
   const photo = card.querySelector(".photo");
   const photoBg = card.querySelector(".photo-bg");
 

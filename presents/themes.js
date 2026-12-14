@@ -571,7 +571,8 @@
     const c = document.createElement("canvas");
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
     c.width = Math.ceil(w * dpr); c.height = Math.ceil(h * dpr);
-    const x = c.getContext("2d");
+    // software canvas: Firefox's GPU canvas turned the detailed icons into spiky blobs
+    const x = c.getContext("2d", { willReadFrequently: true });
     x.setTransform(dpr, 0, 0, dpr, 0, 0);
     return { c, x };
   }
