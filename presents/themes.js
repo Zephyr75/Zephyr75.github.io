@@ -984,6 +984,163 @@
   }
 
   // ======================================================
+  //  THEME 4c · the live "map" theme: five different wrapping papers,
+  //  every picture on them is a game-icons.net icon (see icons.js)
+  // ======================================================
+  const PATHS = {};
+  function icon(x, name, cx, cy, s, rot = 0) {
+    if (!window.ICONS || !ICONS[name]) return;
+    if (!PATHS[name]) PATHS[name] = ICONS[name].map((d) => new Path2D(d));
+    x.save();
+    x.translate(cx, cy);
+    if (rot) x.rotate(rot);
+    x.scale(s / 512, s / 512);
+    x.translate(-256, -256);
+    for (const p of PATHS[name]) x.fill(p);
+    x.restore();
+  }
+
+  const INK = { red: "#b2382c", green: "#26402f", cream: "#f3ead6", dark: "#16261b" };
+
+  function inkLayers(w, h, colors) {
+    const L = {};
+    for (const [k, c] of Object.entries(colors)) { L[k] = layer(w, h); L[k].x.fillStyle = L[k].x.strokeStyle = c; }
+    return L;
+  }
+  function pressInk(ctx, L, w, h, r, wear) {
+    let shift = 0;
+    for (const k of Object.keys(L)) {
+      roughen(L[k].x, w, h, r, wear);
+      ctx.save(); ctx.globalAlpha = 0.93;
+      ctx.drawImage(L[k].c, shift * 1.2, -shift * 0.8, w, h);
+      ctx.restore();
+      shift++;
+    }
+  }
+  function iconPattern(ctx, w, h, r, inks, list, perRow) {
+    const L = inkLayers(w, h, inks);
+    const s = w / perRow;
+    let row = 0;
+    for (let y = s * 0.5; y < h + s * 0.5; y += s * 0.92, row++) {
+      let col = 0;
+      for (let x = (row % 2 ? s * 0.5 : 0) + s * 0.3; x < w + s; x += s, col++) {
+        const [name, color] = list[(col + row * 3) % list.length];
+        icon(L[color].x, name, x + (r() - 0.5) * 4, y + (r() - 0.5) * 4, s * 0.58, (r() - 0.5) * 0.35);
+      }
+    }
+    pressInk(ctx, L, w, h, r, 1600);
+  }
+
+  // corners get a star; the Elvish runs between them without touching
+  function elvishBorder(ctx, w, h, color, accent, size) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.font = `${size}px ${TENGWAR}`;
+    ctx.textBaseline = "middle";
+    const m = size * 1.1, gap = size * 2.4;
+    const run = (len) => { let t = ""; while (ctx.measureText(t + ELVISH).width < len) t += (t ? "   " : "") + ELVISH; return t; };
+    for (const [x, y, a, len] of [[0, m, 0, w], [w - m, 0, Math.PI / 2, h], [w, h - m, Math.PI, w], [m, h, -Math.PI / 2, h]]) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(a);
+      const avail = len - gap * 2, t = run(avail), tw = ctx.measureText(t).width;
+      ctx.fillText(t, gap + (avail - tw) / 2, 0);
+      ctx.restore();
+    }
+    ctx.fillStyle = accent;
+    for (const [x, y] of [[m, m], [w - m, m], [w - m, h - m], [m, h - m]]) icon(ctx, "polar-star", x, y, size * 1.7);
+    ctx.restore();
+  }
+
+  function mapPaper(ctx, w, h, r) {
+    const L = inkLayers(w, h, { green: INK.green, red: INK.red });
+    const g = L.green.x, a = L.red.x;
+    // the mountains, and what lives there
+    icon(g, "peaks", w * 0.32, h * 0.21, w * 0.24);
+    icon(g, "peaks", w * 0.52, h * 0.17, w * 0.27);
+    icon(g, "peaks", w * 0.7, h * 0.22, w * 0.21);
+    icon(a, "dragon-head", w * 0.84, h * 0.15, w * 0.12, 0.1);
+    // castle in the west, a wood below it
+    icon(g, "castle", w * 0.18, h * 0.34, w * 0.15);
+    for (const [tx, ty] of [[0.13, 0.5], [0.22, 0.48], [0.31, 0.51], [0.17, 0.57], [0.26, 0.58], [0.36, 0.57]]) icon(g, "pine-tree", w * tx, h * ty, w * 0.085);
+    // home, in the hills
+    icon(g, "hills", w * 0.66, h * 0.79, w * 0.13);
+    icon(a, "hobbit-dwelling", w * 0.82, h * 0.74, w * 0.17);
+    // one road: home → signpost → bridge → the mountain
+    a.lineWidth = w * 0.012; a.lineCap = "round"; a.setLineDash([1, w * 0.028]);
+    a.beginPath();
+    a.moveTo(w * 0.78, h * 0.67);
+    a.bezierCurveTo(w * 0.7, h * 0.62, w * 0.62, h * 0.6, w * 0.66, h * 0.52);
+    a.bezierCurveTo(w * 0.7, h * 0.45, w * 0.74, h * 0.38, w * 0.62, h * 0.3);
+    a.stroke(); a.setLineDash([]);
+    icon(a, "direction-signs", w * 0.6, h * 0.6, w * 0.08);
+    icon(g, "stone-bridge", w * 0.69, h * 0.34, w * 0.09);
+    icon(a, "compass", w * 0.85, h * 0.57, w * 0.11);
+    pressInk(ctx, L, w, h, r, 1400);
+    elvishBorder(ctx, w, h, INK.green, INK.red, Math.max(12, w * 0.044));
+  }
+
+  function elvishPaper(ctx, w, h, r) {
+    const L = inkLayers(w, h, { green: INK.green, red: INK.red });
+    const size = w * 0.07;
+    L.green.x.font = `${size}px ${TENGWAR}`;
+    L.green.x.textBaseline = "middle";
+    for (let i = -8, row = 0; i < 16; i++, row++) {
+      const x0 = -w * 0.6 + (row % 2) * size * 2.5, y0 = i * size * 2.9;
+      L.green.x.save(); L.green.x.translate(x0, y0); L.green.x.rotate(0.35);
+      let t = ""; for (let k = 0; k < 6; k++) t += ELVISH + "    ";
+      L.green.x.fillText(t, 0, 0);
+      L.green.x.restore();
+    }
+    for (let i = 0; i < 14; i++) icon(L.red.x, i % 3 ? "polar-star" : "pine-tree", r() * w, r() * h, w * (0.05 + r() * 0.03));
+    pressInk(ctx, L, w, h, r, 1200);
+  }
+
+  const MAP_DESIGNS = [
+    { name: "map", paper: "#f1e6cc", draw: mapPaper,
+      twine: { stripes: [INK.red, "#f4ede0"], base: "#f4ede0" }, knot: [0.5, 0.43] },
+    { name: "second breakfast", paper: "#efe2c4",
+      draw: (c, w, h, r) => iconPattern(c, w, h, r, { green: INK.green, red: INK.red },
+        [["teapot", "green"], ["bread", "red"], ["cheese-wedge", "green"], ["honey-jar", "red"], ["smoking-pipe", "green"], ["mushrooms", "red"], ["beer-stein", "green"], ["pie-slice", "red"], ["acorn", "green"], ["sausage", "red"]], 4.3),
+      twine: { base: "#d8c49a", dark: "rgba(90,65,30,.55)", light: "rgba(255,245,220,.4)" }, knot: [0.42, 0.38] },
+    { name: "yule", paper: "#a93a2e",
+      draw: (c, w, h, r) => iconPattern(c, w, h, r, { cream: INK.cream, green: INK.dark },
+        [["pine-tree", "cream"], ["snowflake-1", "green"], ["present", "cream"], ["ringing-bell", "green"], ["candy-canes", "cream"], ["polar-star", "green"], ["snowman", "cream"], ["candles", "green"], ["gingerbread-man", "cream"], ["deer", "green"]], 4.2),
+      twine: { stripes: [INK.green, "#f4ede0"], base: "#f4ede0" }, knot: [0.58, 0.46] },
+    { name: "wizards & elves", paper: "#22392b",
+      draw: (c, w, h, r) => iconPattern(c, w, h, r, { cream: INK.cream, red: "#c4493b" },
+        [["pointy-hat", "cream"], ["oak-leaf", "red"], ["wizard-staff", "cream"], ["harp", "cream"], ["polar-star", "red"], ["elf-helmet", "cream"], ["scroll-unfurled", "cream"], ["lantern", "red"], ["broadsword", "cream"], ["eagle-head", "cream"], ["quill", "red"], ["crown", "cream"]], 4.2),
+      twine: { stripes: [INK.red, "#f4ede0"], base: "#f4ede0" }, knot: [0.46, 0.5] },
+    { name: "elvish letters", paper: "#f1e6cc", draw: elvishPaper,
+      twine: { stripes: [INK.green, "#f4ede0"], base: "#f4ede0" }, knot: [0.55, 0.36] },
+  ];
+
+  function drawMapTheme(ctx, w, h, g) {
+    const r = rng(g.seed);
+    const D = MAP_DESIGNS[g.paperIndex % MAP_DESIGNS.length];
+    const dark = D.paper === "#22392b" || D.paper === "#a93a2e";
+    ctx.fillStyle = D.paper;
+    ctx.fillRect(0, 0, w, h);
+    fibres(ctx, w, h, r, 500, dark ? ["rgba(0,0,0,.2)", "rgba(255,255,255,.07)"] : ["rgba(120,90,40,.12)", "rgba(255,255,255,.3)"], 10);
+    blotches(ctx, w, h, r, 3, dark ? "rgba(0,0,0,.2)" : "rgba(150,110,50,.1)");
+    D.draw(ctx, w, h, r);
+    vignette(ctx, w, h, dark ? 0.3 : 0.12);
+
+    const kx = w * D.knot[0], ky = h * D.knot[1];
+    const tw = { width: Math.max(3, w * 0.011), light: "rgba(255,255,255,.3)", wobble: 1, ...D.twine };
+    cord(ctx, kx - 4, -10, kx + 3, h + 10, tw, r);
+    cord(ctx, kx + 5, -10, kx - 2, h + 10, tw, r);
+    cord(ctx, -10, ky - 3, w + 10, ky + 4, tw, r);
+    cord(ctx, -10, ky + 5, w + 10, ky - 1, tw, r);
+    cordBow(ctx, kx, ky, w * 0.11, tw, r);
+
+    const tx = Math.min(Math.max(kx - w * 0.42, w * 0.06), w * 0.46);
+    tag(ctx, kx - w * 0.02, ky + w * 0.05, tx, h * 0.64, w * 0.48, w * 0.21, -0.07 + r() * 0.06, {
+      paper: "#f7f0de", ink: INK.green, ring: INK.red, hole: "#5a3a2a", string: tw.stripes ? tw.stripes[0] : tw.base, border: INK.red,
+      font: '"IM Fell English", Georgia, serif', weight: "italic", line1: `for ${g.name}`,
+      font2: TENGWAR, line2: ELVISH,
+    }, r);
+  }
+
+  // ======================================================
   //  The original bright look
   // ======================================================
   const PAPERS = [
@@ -1129,7 +1286,8 @@
     "awaited-map": {
       fonts: "family=IM+Fell+English:ital@0;1&family=Alegreya:ital@0;1&family=Alegreya+SC:wght@700;800",
       load: ['italic 32px "IM Fell English"', '32px "IM Fell English"', '800 32px "Alegreya SC"', '20px "Alegreya"', '30px "Tengwar Annatar"'],
-      draw: (c, w, h, g) => drawAwaited(c, w, h, g, "awaited-map"),
+      draw: drawMapTheme,
+      tear: "rgba(251,247,236,.92)",
       snow: false,
       confetti: ["#b2382c", "#26402f", "#c9a14a", "#f1e6cc"],
       text: {

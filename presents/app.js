@@ -154,19 +154,59 @@
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   }
 
-  function scratchTo(p) {
+  // Tear the paper: ragged pieces come away along the finger's path,
+  // leaving a pale, fibrous edge on the paper that's still there.
+  function tearPiece(x, y, R, dir) {
+    const n = 18 + ((Math.random() * 8) | 0);
+    const start = Math.random() * Math.PI * 2;
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const a = start + (i / n) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
+      let rr = R * (0.55 + Math.random() * 0.45);
+      if (Math.random() < 0.18) rr *= 1.3 + Math.random() * 0.3;   // a jagged tongue
+      if (Math.random() < 0.12) rr *= 0.6;                         // a bite
+      // stretch a little along the direction of the swipe
+      const lx = Math.cos(a) * rr * 1.35, ly = Math.sin(a) * rr * 0.85;
+      pts.push([x + lx * Math.cos(dir) - ly * Math.sin(dir), y + lx * Math.sin(dir) + ly * Math.cos(dir)]);
+    }
+    const shape = (grow) => {
+      ctx.beginPath();
+      pts.forEach(([px, py], i) => {
+        const k = grow ? 1 + grow * (0.6 + Math.random() * 0.8) : 1;
+        const qx = x + (px - x) * k, qy = y + (py - y) * k;
+        i ? ctx.lineTo(qx, qy) : ctx.moveTo(qx, qy);
+      });
+      ctx.closePath();
+    };
+    // torn edge: only paints where paper remains
+    ctx.globalCompositeOperation = "source-atop";
+    ctx.fillStyle = "rgba(0,0,0,.18)";
+    shape(0.3); ctx.fill();
+    ctx.fillStyle = THEME.tear || "rgba(250,246,236,.9)";
+    shape(0.18); ctx.fill();
+    // the hole
     ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "#000";
+    shape(0); ctx.fill();
+  }
+
+  function scratchTo(p) {
     ctx.globalAlpha = 1;
-    ctx.strokeStyle = "#000";
     ctx.shadowColor = "transparent";
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.lineWidth = BRUSH * 2;
-    ctx.beginPath();
-    const from = scratch.last || { x: p.x + 0.1, y: p.y };
-    ctx.moveTo(from.x, from.y);
-    ctx.lineTo(p.x, p.y);
-    ctx.stroke();
+    const from = scratch.last || p;
+    const dx = p.x - from.x, dy = p.y - from.y;
+    const dist = Math.hypot(dx, dy);
+    const dir = dist > 0.5 ? Math.atan2(dy, dx) : scratch.dir || 0;
+    scratch.dir = dir;
+    if (!scratch.last) { tearPiece(p.x, p.y, BRUSH * (0.8 + Math.random() * 0.4), dir); scratch.last = p; scratch.carry = 0; return; }
+    let t = scratch.carry || 0;
+    const step = BRUSH * 0.55;
+    while (t <= dist) {
+      const k = dist ? t / dist : 0;
+      tearPiece(from.x + dx * k, from.y + dy * k, BRUSH * (0.7 + Math.random() * 0.55), dir + (Math.random() - 0.5) * 0.5);
+      t += step * (0.7 + Math.random() * 0.6);
+    }
+    scratch.carry = t - dist;
     scratch.last = p;
   }
 

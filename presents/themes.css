@@ -424,3 +424,33 @@ body[data-theme="awaited-map"] .elvish::after {
 }
 body[data-theme="awaited-map"] .dot.open { background: var(--accent); border-color: var(--accent); }
 body[data-theme="awaited-map"] .round { color: var(--paper); }
+
+/* ---- credits (icons are CC BY, so they're named here) ---- */
+.credits {
+  margin-top: auto; padding-top: 28px;
+  font-size: .72rem; line-height: 1.4; opacity: .6; text-align: center; max-width: 30em;
+}
+.credits a { color: inherit; }
+body[data-theme="hill"] .credits { padding-bottom: 6px; }
+
+/* ---- live map theme: human-drawn icons only ---- */
+body[data-theme^="awaited"] .name-btn .initial {
+  background: var(--paper);
+  border: 4px solid var(--frame);
+  box-shadow: 6px 6px 0 var(--print);
+}
+body[data-theme^="awaited"] .name-btn .initial::before { /* game-icons.net "hobbit-door" */
+  content: ""; position: absolute; inset: 6px;
+  background: var(--door);
+  -webkit-mask: url("icons/hobbit-door.svg") center / contain no-repeat;
+          mask: url("icons/hobbit-door.svg") center / contain no-repeat;
+}
+body[data-theme^="awaited"] .elvish::before,
+body[data-theme^="awaited"] .elvish::after { /* game-icons.net "polar-star" */
+  width: 22px; height: 22px; margin: 0 12px;
+  background: var(--accent);
+  -webkit-mask: url("icons/polar-star.svg") center / contain no-repeat;
+          mask: url("icons/polar-star.svg") center / contain no-repeat;
+  background-image: none;
+}
+body[data-theme^="awaited"] .elvish::after { transform: none; }
