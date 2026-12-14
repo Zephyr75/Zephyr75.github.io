@@ -1331,7 +1331,6 @@
       fonts: "family=IM+Fell+English:ital@0;1&family=Alegreya:ital@0;1&family=Alegreya+SC:wght@700;800",
       load: ['italic 32px "IM Fell English"', '32px "IM Fell English"', '800 32px "Alegreya SC"', '20px "Alegreya"', '30px "Tengwar Annatar"'],
       draw: drawMapTheme,
-      tear: "rgba(251,247,236,.92)",
       snow: false,
       confetti: ["#b2382c", "#26402f", "#c9a14a", "#f1e6cc"],
       text: {

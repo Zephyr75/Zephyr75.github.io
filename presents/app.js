@@ -154,8 +154,7 @@
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   }
 
-  // Tear the paper: ragged pieces come away along the finger's path,
-  // leaving a pale, fibrous edge on the paper that's still there.
+  // Tear the paper: ragged pieces come away along the finger's path.
   function tearPiece(x, y, R, dir) {
     const n = 18 + ((Math.random() * 8) | 0);
     const start = Math.random() * Math.PI * 2;
@@ -169,25 +168,60 @@
       const lx = Math.cos(a) * rr * 1.35, ly = Math.sin(a) * rr * 0.85;
       pts.push([x + lx * Math.cos(dir) - ly * Math.sin(dir), y + lx * Math.sin(dir) + ly * Math.cos(dir)]);
     }
-    const shape = (grow) => {
-      ctx.beginPath();
-      pts.forEach(([px, py], i) => {
-        const k = grow ? 1 + grow * (0.6 + Math.random() * 0.8) : 1;
-        const qx = x + (px - x) * k, qy = y + (py - y) * k;
-        i ? ctx.lineTo(qx, qy) : ctx.moveTo(qx, qy);
-      });
-      ctx.closePath();
-    };
-    // torn edge: only paints where paper remains
-    ctx.globalCompositeOperation = "source-atop";
-    ctx.fillStyle = "rgba(0,0,0,.18)";
-    shape(0.3); ctx.fill();
-    ctx.fillStyle = THEME.tear || "rgba(250,246,236,.9)";
-    shape(0.18); ctx.fill();
-    // the hole
+    // just the hole: no rim, no shading
     ctx.globalCompositeOperation = "destination-out";
     ctx.fillStyle = "#000";
-    shape(0); ctx.fill();
+    ctx.beginPath();
+    pts.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)));
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // After each swipe, little islands of paper left between the tears are swept away.
+  // The canvas is looked at in 2x2-pixel cells; any patch of paper smaller than
+  // about one torn piece is cleared.
+  function sweepCrumbs() {
+    const W = canvas.width, H = canvas.height;
+    if (!W || !H) return;
+    const img = ctx.getImageData(0, 0, W, H), d = img.data;
+    const C = 2, cw = Math.ceil(W / C), ch = Math.ceil(H / C);
+    const paper = new Uint8Array(cw * ch);
+    for (let cy = 0; cy < ch; cy++)
+      for (let cx = 0; cx < cw; cx++) {
+        const x = Math.min(cx * C + 1, W - 1), y = Math.min(cy * C + 1, H - 1);
+        if (d[(y * W + x) * 4 + 3] > 24) paper[cy * cw + cx] = 1;
+      }
+    const label = new Int32Array(cw * ch), stack = new Int32Array(cw * ch);
+    const minCells = Math.PI * Math.pow(BRUSH * 0.9 * scratch.dpr / C, 2);
+    let changed = false, id = 0;
+    for (let i = 0; i < paper.length; i++) {
+      if (!paper[i] || label[i]) continue;
+      id++;
+      let top = 0, n = 0;
+      const cells = [];
+      stack[top++] = i; label[i] = id;
+      while (top) {
+        const c = stack[--top]; n++;
+        if (n <= minCells) cells.push(c);
+        const cx = c % cw, cy = (c / cw) | 0;
+        for (const [nx, ny] of [[cx + 1, cy], [cx - 1, cy], [cx, cy + 1], [cx, cy - 1]]) {
+          if (nx < 0 || ny < 0 || nx >= cw || ny >= ch) continue;
+          const k = ny * cw + nx;
+          if (paper[k] && !label[k]) { label[k] = id; stack[top++] = k; }
+        }
+      }
+      if (n > minCells) continue;
+      changed = true;
+      for (const c of cells) { // clear the cell and its neighbours' faint edge pixels
+        const cx = (c % cw) * C, cy = ((c / cw) | 0) * C;
+        for (let y = Math.max(cy - 1, 0); y < Math.min(cy + C + 1, H); y++)
+          for (let x = Math.max(cx - 1, 0); x < Math.min(cx + C + 1, W); x++) {
+            const nb = label[((y / C) | 0) * cw + ((x / C) | 0)];
+            if (nb === 0 || nb === id) d[(y * W + x) * 4 + 3] = 0;
+          }
+      }
+    }
+    if (changed) ctx.putImageData(img, 0, 0);
   }
 
   function scratchTo(p) {
@@ -262,7 +296,7 @@
     maybeReveal(false);
     e.preventDefault();
   });
-  const stop = () => { if (drawing) { drawing = false; scratch.last = null; maybeReveal(true); } };
+  const stop = () => { if (drawing) { drawing = false; scratch.last = null; sweepCrumbs(); maybeReveal(true); } };
   canvas.addEventListener("pointerup", stop);
   canvas.addEventListener("pointercancel", stop);
   canvas.addEventListener("contextmenu", (e) => e.preventDefault());
