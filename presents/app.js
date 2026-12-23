@@ -12,6 +12,7 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch {} },
     del(k) { try { localStorage.removeItem(k); } catch {} },
   };
+  const roundKey = (person) => `round:${person.name}`;
   const keyFor = (person, i) => `gift:${person.name}:${i}:${person.presents[i].image}`;
 
   // ---------- theme ----------
@@ -113,6 +114,7 @@
   function paintWrapping() {
     const rect = card.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const round = Number(store.get(roundKey(person))) || 0;   // how many times it's been wrapped again
     canvas.width = Math.round(rect.width * dpr);
     canvas.height = Math.round(rect.height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -122,26 +124,29 @@
       initial: initialOf(person),
       number: index + 1,
       total: person.presents.length,
-      paperIndex: CFG.family.indexOf(person) * 2 + index,
-      seed: `${person.name}/${index}`,
+      round,
+      paperIndex: CFG.family.indexOf(person) * 2 + index + round * 3,
+      seed: round ? `${person.name}/${index}/${round}` : `${person.name}/${index}`,
     });
     ctx.restore();
     scratch = { dpr, w: rect.width, h: rect.height, last: null, lastCheck: 0, done: false };
   }
 
+  // one labelled button per present (most people have one or two)
   function updateNav() {
     const n = person.presents.length;
-    $("#prev").disabled = index === 0;
-    $("#next").disabled = index === n - 1;
-    const dots = $("#dots");
-    dots.innerHTML = "";
+    const tabs = $("#tabs");
+    tabs.innerHTML = "";
+    tabs.hidden = n < 2;
     person.presents.forEach((_, i) => {
-      const d = document.createElement("button");
-      d.className = "dot" + (i === index ? " current" : "") + (isRevealed(i) ? " open" : "");
-      d.textContent = THEME.emoji ? (isRevealed(i) ? "✨" : "🎁") : "";
-      d.setAttribute("aria-label", `Present ${i + 1}`);
-      d.addEventListener("click", () => show(i));
-      dots.appendChild(d);
+      const b = document.createElement("button");
+      b.className = "tab" + (i === index ? " current" : "") + (isRevealed(i) ? " open" : "");
+      b.innerHTML = `<span class="t-name"></span><span class="t-sub"></span>`;
+      b.querySelector(".t-name").textContent = T.tab ? T.tab(i) : `Present ${i + 1}`;
+      b.querySelector(".t-sub").textContent = isRevealed(i) ? T.tabOpen || "unwrapped" : T.tabShut || "wrapped";
+      if (i === index) b.setAttribute("aria-current", "true");
+      b.addEventListener("click", () => i !== index && show(i));
+      tabs.appendChild(b);
     });
     const opened = person.presents.filter((_, i) => isRevealed(i)).length;
     $("#counter").textContent =
@@ -304,10 +309,9 @@
 
   // ---------- buttons ----------
   $("#back").addEventListener("click", showPicker);
-  $("#prev").addEventListener("click", () => index > 0 && show(index - 1));
-  $("#next").addEventListener("click", () => index < person.presents.length - 1 && show(index + 1));
   $("#rewrap").addEventListener("click", () => {
     person.presents.forEach((_, i) => store.del(keyFor(person, i)));
+    store.set(roundKey(person), String((Number(store.get(roundKey(person))) || 0) + 1)); // new paper
     show(0);
   });
 

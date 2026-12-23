@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0f2a1f">
-  <title>🎁 Your presents</title>
+  <title>🎁 Tes cadeaux</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,15 +24,15 @@
     <h2 id="who" class="who"></h2>
     <div id="names" class="names"></div>
     <footer class="credits">
-      Pictures: icons by Lorc, Delapouite &amp; others from <a href="https://game-icons.net">game-icons.net</a> (CC&nbsp;BY&nbsp;3.0).
-      Lettering: IM Fell by Igino Marini, Alegreya by Huerta Tipográfica, Elvish in Tengwar Annatar by Johan Winge.
+      Images&#8239;: icônes de Lorc, Delapouite et d’autres, sur <a href="https://game-icons.net">game-icons.net</a> (CC&nbsp;BY&nbsp;3.0).
+      Lettres&#8239;: IM Fell par Igino Marini, Alegreya par Huerta Tipográfica, elfique en Tengwar Annatar par Johan Winge.
     </footer>
   </main>
 
   <!-- Screen 2: the presents -->
   <main id="gifts" class="screen" hidden>
     <header class="bar">
-      <button id="back" class="ghost" aria-label="Choose another name"></button>
+      <button id="back" class="ghost" aria-label="Choisir un autre prénom"></button>
       <div id="hello" class="hello"></div>
       <span class="spacer"></span>
     </header>
@@ -40,18 +40,14 @@
     <div class="stage">
       <div id="card" class="card">
         <div class="photo-bg"></div>
-        <img class="photo" alt="Your present" draggable="false">
+        <img class="photo" alt="Ton cadeau" draggable="false">
         <canvas class="wrap"></canvas>
         <div id="hint" class="hint"></div>
       </div>
       <p id="caption" class="caption"></p>
     </div>
 
-    <nav class="nav">
-      <button id="prev" class="round" aria-label="Previous present">‹</button>
-      <div id="dots" class="dots"></div>
-      <button id="next" class="round" aria-label="Next present">›</button>
-    </nav>
+    <nav id="tabs" class="tabs" aria-label="Tes cadeaux"></nav>
     <p id="counter" class="counter"></p>
     <button id="rewrap" class="ghost small"></button>
   </main>

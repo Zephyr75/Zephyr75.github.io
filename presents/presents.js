@@ -1,21 +1,16 @@
-// ============================================================
-//  Who gets what. This is the only file to edit.
-//  Each person has a name, an emoji, and a list of presents.
-//  Each present is a picture in the img/ folder plus an optional caption.
-// ============================================================
 window.PRESENTS = {
   // look of the page: "awaited-map" (also: awaited, awaited-gold, woodcut, hill, shire, classic)
   theme: "awaited-map",
-
   family: [
-    {
-      name: "Demo",
-      emoji: "🦌",
-      presents: [
-        { image: "img/demo/1.jpg", caption: "A demo present" },
-        { image: "img/demo/2.jpg", caption: "Another one!" },
-        { image: "img/demo/3.jpg" }
-      ]
-    }
-  ]
+    { name: "Clem", presents: [
+        { image: "img/clem/t-shirt-abba.jpg", caption: "T-shirt Abba à faire avec le patch" },
+        { image: "img/clem/op-shop.jpg", caption: "Bonus en op shop si vous trouvez un truc cool avec Mathou" } ] },
+    { name: "Mathou", presents: [
+        { image: "img/mathou/activite.jpg", caption: "Activité au choix à faire pendant le sister-month" } ] },
+    { name: "Popsi", presents: [
+        { image: "img/popsi/blake-mortimer.jpg", caption: "Hors-série Blake & Mortimer : Affaires classées" },
+        { image: "img/famille/puzzle.jpg", caption: "Puzzle familial des Rogers" } ] },
+    { name: "Momito", presents: [
+        { image: "img/famille/puzzle.jpg", caption: "Puzzle familial des Rogers" } ] },
+  ],
 };

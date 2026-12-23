@@ -416,6 +416,19 @@ body[data-theme^="awaited"] .dot { width: 14px; height: 14px; border-radius: 50%
 body[data-theme^="awaited"] .dot.open { background: var(--gold); border-color: var(--gold); }
 body[data-theme^="awaited"] .dot.current { opacity: 1; transform: scale(1.3); }
 body[data-theme^="awaited"] .counter { font-style: italic; font-size: 1.05rem; }
+/* the present buttons: little printed labels; the one you're looking at is inked in */
+body[data-theme^="awaited"] .tab {
+  border-radius: 0; background: var(--paper); color: var(--ink);
+  border: 3px solid var(--frame); box-shadow: 5px 5px 0 var(--print);
+  font-family: "Alegreya SC", Georgia, serif; font-weight: 700; font-size: 1.15rem;
+  transition: transform .1s, box-shadow .1s;
+}
+body[data-theme^="awaited"] .tab .t-sub {
+  font-family: "Alegreya", Georgia, serif; font-weight: 400; font-size: .95rem; color: var(--accent); opacity: 1;
+}
+body[data-theme^="awaited"] .tab.current { background: var(--frame); color: var(--paper); }
+body[data-theme^="awaited"] .tab.current .t-sub { color: #e9c9a0; }
+body[data-theme^="awaited"] .tab:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--print); }
 
 body[data-theme="awaited-map"] .elvish::before,
 body[data-theme="awaited-map"] .elvish::after {

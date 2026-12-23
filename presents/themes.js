@@ -1146,8 +1146,9 @@
   // and always at least one map (the best one) somewhere among their presents;
   // past five presents it shuffles again, never repeating a paper twice in a row
   const ORDERS = {};
-  function paperOrder(name, total) {
-    const key = `${name}/${total}`;
+  function paperOrder(name, total, round) {
+    const n = Math.max(1, Math.min(total || 5, 5));
+    const key = `${name}/${n}/${round || 0}`;
     if (ORDERS[key]) return ORDERS[key];
     const r = rng(`${name}/papers`), out = [];
     while (out.length < 60) {
@@ -1157,14 +1158,31 @@
       out.push(...deck);
     }
     // the map is design 0: if it would only come after their last present, swap it in
-    const n = Math.max(1, Math.min(total || 5, 5)), m = out.indexOf(0);
+    const m = out.indexOf(0);
     if (m >= n) { const k = (r() * n) | 0; [out[k], out[m]] = [out[m], out[k]]; }
+    // wrapped again: the map moves on to the next present and the others take the next papers along,
+    // so every present gets a different paper than last time. A lone present starts on the map,
+    // then gets each of the other papers in turn, and comes back round to the map.
+    if (round && n === 1) {
+      out[0] = [0, ...out.slice(0, 5).filter((d) => d !== 0)][round % 5];
+    } else if (round) {
+      const others = out.slice(0, 5).filter((d) => d !== 0);
+      const mapAt = (out.indexOf(0) + round) % n;
+      let k = round;
+      for (let i = 0; i < n; i++) out[i] = i === mapAt ? 0 : others[k++ % others.length];
+    }
     return (ORDERS[key] = out);
   }
 
+  const MAP_TWINES = [
+    { stripes: [INK.red, "#f4ede0"], base: "#f4ede0" },
+    { stripes: [INK.green, "#f4ede0"], base: "#f4ede0" },
+    { base: "#d8c49a", dark: "rgba(90,65,30,.55)", light: "rgba(255,245,220,.4)" },
+  ];
+
   function drawMapTheme(ctx, w, h, g) {
     const r = rng(g.seed);
-    const D = MAP_DESIGNS[paperOrder(g.name, g.total)[(g.number - 1) % 60]];
+    const D = MAP_DESIGNS[paperOrder(g.name, g.total, g.round)[(g.number - 1) % 60]];
     const dark = D.paper === "#22392b" || D.paper === "#a93a2e";
     ctx.fillStyle = D.paper;
     ctx.fillRect(0, 0, w, h);
@@ -1173,8 +1191,10 @@
     D.draw(ctx, w, h, r);
     vignette(ctx, w, h, dark ? 0.3 : 0.12);
 
-    const kx = w * D.knot[0], ky = h * D.knot[1];
-    const tw = { width: Math.max(3, w * 0.011), light: "rgba(255,255,255,.3)", wobble: 1, ...D.twine };
+    // the knot and the string move a little each time it's wrapped again
+    const kx = w * (D.knot[0] + (r() - 0.5) * 0.12), ky = h * (D.knot[1] + (r() - 0.5) * 0.1);
+    const twine = D.name === "map" ? MAP_TWINES[(r() * MAP_TWINES.length) | 0] : D.twine;
+    const tw = { width: Math.max(3, w * 0.011), light: "rgba(255,255,255,.3)", wobble: 1, ...twine };
     cord(ctx, kx - 4, -10, kx + 3, h + 10, tw, r);
     cord(ctx, kx + 5, -10, kx - 2, h + 10, tw, r);
     cord(ctx, -10, ky - 3, w + 10, ky + 4, tw, r);
@@ -1184,7 +1204,7 @@
     const tx = Math.min(Math.max(kx - w * 0.42, w * 0.06), w * 0.46);
     tag(ctx, kx - w * 0.02, ky + w * 0.05, tx, h * 0.64, w * 0.48, w * 0.21, -0.07 + r() * 0.06, {
       paper: "#f7f0de", ink: INK.green, ring: INK.red, hole: "#5a3a2a", string: tw.stripes ? tw.stripes[0] : tw.base, border: INK.red,
-      font: '"IM Fell English", Georgia, serif', weight: "italic", line1: `for ${g.name}`,
+      font: '"IM Fell English", Georgia, serif', weight: "italic", line1: `pour ${g.name}`,
       font2: TENGWAR, line2: ELVISH,
     }, r);
   }
@@ -1299,17 +1319,20 @@
       snow: false,
       confetti: ["#b2382c", "#26402f", "#b8862b", "#f1e6cc"],
       text: {
-        title: "A Long-Awaited Christmas",
-        subtitle: "Your presents are waiting at home. You may unwrap them here first, just this once.",
+        title: "Un Noël depuis longtemps attendu",
+        subtitle: "Tes cadeaux t’attendent à la maison. Tu peux les déballer ici en avance, rien que pour cette fois.",
         elvish: ELVISH,
-        who: "Who's knocking?",
-        count: (n) => `${n} present${n === 1 ? "" : "s"}`,
-        hello: (p) => `for ${p.name}`,
-        hint: "Scratch to unwrap",
-        back: "← doors",
-        counter: (i, n, opened) => `No. ${i + 1} of ${n} · ${opened} unwrapped`,
-        done: "All unwrapped! See you very soon.",
-        rewrap: "wrap them up again",
+        who: "Qui frappe à la porte ?",
+        count: (n) => `${n} cadeau${n === 1 ? "" : "x"}`,
+        hello: (p) => `pour ${p.name}`,
+        hint: "Gratte pour déballer",
+        back: "← portes",
+        counter: () => "",
+        done: "Tout est déballé ! À très vite.",
+        rewrap: "remballer",
+        tab: (i) => `Cadeau ${i + 1}`,
+        tabOpen: "déballé",
+        tabShut: "à gratter",
       },
     },
     "awaited-gold": {
@@ -1319,17 +1342,20 @@
       snow: true,
       confetti: ["#c9a14a", "#efe3c6", "#b2382c"],
       text: {
-        title: "A Long-Awaited Christmas",
-        subtitle: "Your presents are waiting at home. You may unwrap them here first, just this once.",
+        title: "Un Noël depuis longtemps attendu",
+        subtitle: "Tes cadeaux t’attendent à la maison. Tu peux les déballer ici en avance, rien que pour cette fois.",
         elvish: ELVISH,
-        who: "Who's knocking?",
-        count: (n) => `${n} present${n === 1 ? "" : "s"}`,
-        hello: (p) => `for ${p.name}`,
-        hint: "Scratch to unwrap",
-        back: "← doors",
-        counter: (i, n, opened) => `No. ${i + 1} of ${n} · ${opened} unwrapped`,
-        done: "All unwrapped! See you very soon.",
-        rewrap: "wrap them up again",
+        who: "Qui frappe à la porte ?",
+        count: (n) => `${n} cadeau${n === 1 ? "" : "x"}`,
+        hello: (p) => `pour ${p.name}`,
+        hint: "Gratte pour déballer",
+        back: "← portes",
+        counter: () => "",
+        done: "Tout est déballé ! À très vite.",
+        rewrap: "remballer",
+        tab: (i) => `Cadeau ${i + 1}`,
+        tabOpen: "déballé",
+        tabShut: "à gratter",
       },
     },
     "awaited-map": {
@@ -1339,17 +1365,20 @@
       snow: false,
       confetti: ["#b2382c", "#26402f", "#c9a14a", "#f1e6cc"],
       text: {
-        title: "A Long-Awaited Christmas",
-        subtitle: "Your presents are waiting at home. You may unwrap them here first, just this once.",
+        title: "Un Noël depuis longtemps attendu",
+        subtitle: "Tes cadeaux t’attendent à la maison. Tu peux les déballer ici en avance, rien que pour cette fois.",
         elvish: ELVISH,
-        who: "Who's knocking?",
-        count: (n) => `${n} present${n === 1 ? "" : "s"}`,
-        hello: (p) => `for ${p.name}`,
-        hint: "Scratch to unwrap",
-        back: "← doors",
-        counter: (i, n, opened) => `No. ${i + 1} of ${n} · ${opened} unwrapped`,
-        done: "All unwrapped! See you very soon.",
-        rewrap: "wrap them up again",
+        who: "Qui frappe à la porte ?",
+        count: (n) => `${n} cadeau${n === 1 ? "" : "x"}`,
+        hello: (p) => `pour ${p.name}`,
+        hint: "Gratte pour déballer",
+        back: "← portes",
+        counter: () => "",
+        done: "Tout est déballé ! À très vite.",
+        rewrap: "remballer",
+        tab: (i) => `Cadeau ${i + 1}`,
+        tabOpen: "déballé",
+        tabShut: "à gratter",
       },
     },
     classic: {
