@@ -476,3 +476,7 @@ body[data-theme^="awaited"] .name-btn .count { display: none; }
 
 /* no label above the doors either */
 .who[hidden] + .names { margin-top: 26px; }
+
+/* the name screen is now just a title and the doors: keep them together in the middle of the screen */
+body[data-theme^="awaited"] #pick { justify-content: center; }
+body[data-theme^="awaited"] #pick .names { margin-bottom: 4svh; }
