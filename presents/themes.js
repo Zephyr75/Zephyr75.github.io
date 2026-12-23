@@ -1204,7 +1204,7 @@
     const tx = Math.min(Math.max(kx - w * 0.42, w * 0.06), w * 0.46);
     tag(ctx, kx - w * 0.02, ky + w * 0.05, tx, h * 0.64, w * 0.48, w * 0.21, -0.07 + r() * 0.06, {
       paper: "#f7f0de", ink: INK.green, ring: INK.red, hole: "#5a3a2a", string: tw.stripes ? tw.stripes[0] : tw.base, border: INK.red,
-      font: '"IM Fell English", Georgia, serif', weight: "italic", line1: `pour ${g.name}`,
+      font: '"IM Fell English", Georgia, serif', weight: "italic", line1: `Pour ${g.name}`,
       font2: TENGWAR, line2: ELVISH,
     }, r);
   }
@@ -1324,7 +1324,7 @@
         elvish: ELVISH,
         who: "",
         count: (n) => `${n} cadeau${n === 1 ? "" : "x"}`,
-        hello: (p) => `pour ${p.name}`,
+        hello: (p) => `Pour ${p.name}`,
         hint: "Gratte pour déballer",
         back: "← Portes",
         counter: () => "",
@@ -1347,7 +1347,7 @@
         elvish: ELVISH,
         who: "",
         count: (n) => `${n} cadeau${n === 1 ? "" : "x"}`,
-        hello: (p) => `pour ${p.name}`,
+        hello: (p) => `Pour ${p.name}`,
         hint: "Gratte pour déballer",
         back: "← Portes",
         counter: () => "",
@@ -1370,7 +1370,7 @@
         elvish: ELVISH,
         who: "",
         count: (n) => `${n} cadeau${n === 1 ? "" : "x"}`,
-        hello: (p) => `pour ${p.name}`,
+        hello: (p) => `Pour ${p.name}`,
         hint: "Gratte pour déballer",
         back: "← Portes",
         counter: () => "",
