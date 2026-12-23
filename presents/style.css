@@ -1,5 +1,6 @@
 * { box-sizing: border-box; }
 
+:root { --svh: 1svh; }  /* replaced by the real visible height in app.js */
 html, body {
   margin: 0;
   min-height: 100%;
@@ -22,7 +23,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .screen {
   position: relative; z-index: 1;
-  min-height: 100svh;
+  min-height: calc(100 * var(--svh));
   padding: max(16px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
   display: flex; flex-direction: column; align-items: center;
 }
@@ -32,12 +33,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-family: "Mountains of Christmas", "Fredoka", cursive;
   font-size: clamp(2.6rem, 12vw, 4.5rem);
   line-height: 1;
-  margin: 6svh 0 10px;
+  margin: calc(6 * var(--svh)) 0 10px;
   text-align: center;
   color: #ffd166;
   text-shadow: 0 3px 0 #b5412c, 0 6px 18px rgba(0,0,0,.45);
 }
-.sub { margin: 0 0 4svh; text-align: center; opacity: .85; max-width: 26em; }
+.sub { margin: 0 0 calc(4 * var(--svh)); text-align: center; opacity: .85; max-width: 26em; }
 .who { font-weight: 600; font-size: 1.3rem; margin: 0 0 16px; }
 
 .names {
@@ -90,7 +91,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; padding: 12px 0 4px; }
 
 .card {
-  --w: min(88vw, 460px, calc(62svh * 3 / 4));
+  --w: min(88vw, 460px, calc(62 * var(--svh) * 3 / 4), calc((100 * var(--svh) - 275px) * 3 / 4)); /* the whole gift screen fits without scrolling */
   position: relative;
   width: var(--w);
   height: calc(var(--w) * 4 / 3);

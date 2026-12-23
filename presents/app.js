@@ -26,6 +26,25 @@
   fontLink.href = `https://fonts.googleapis.com/css2?${THEME.fonts}&display=swap`;
   document.head.appendChild(fontLink);
 
+  // The screen's real visible height. Firefox for Android counts its toolbar as part of the
+  // screen in CSS (100svh is too tall there), so measure it and hand it to the CSS as --svh.
+  // Keep the smallest height seen, so the toolbar sliding away never resizes the card mid-scratch;
+  // start again when the width changes (the phone was turned).
+  let vhWidth = 0, vhMin = Infinity;
+  function measureHeight() {
+    const vv = window.visualViewport;
+    let h = innerHeight;
+    if (vv && vv.scale < 1.01) h = Math.min(h, vv.height);
+    if (innerWidth !== vhWidth) { vhWidth = innerWidth; vhMin = Infinity; }
+    if (h > 200 && h < vhMin) {
+      vhMin = h;
+      document.documentElement.style.setProperty("--svh", `${h / 100}px`);
+    }
+  }
+  measureHeight();
+  addEventListener("resize", measureHeight);
+  if (window.visualViewport) visualViewport.addEventListener("resize", measureHeight);
+
   const initialOf = (p) => (p.initial || p.name.trim()[0] || "?").toUpperCase();
 
   // ---------- state ----------

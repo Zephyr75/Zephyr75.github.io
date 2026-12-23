@@ -858,6 +858,7 @@
       ctx.save(); ctx.globalAlpha = 0.93;
       ctx.drawImage(L[k].c, shift * 1.2, -shift * 0.8, w, h);
       ctx.restore();
+      L[k].c.width = L[k].c.height = 0;   // give the memory back at once (Safari on iPhone caps canvas memory)
       shift++;
     }
   }
@@ -1043,6 +1044,7 @@
       ctx.save(); ctx.globalAlpha = 0.93;
       ctx.drawImage(L[k].c, shift * 1.2, -shift * 0.8, w, h);
       ctx.restore();
+      L[k].c.width = L[k].c.height = 0;   // give the memory back at once (Safari on iPhone caps canvas memory)
       shift++;
     }
   }
