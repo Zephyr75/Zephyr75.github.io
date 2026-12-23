@@ -470,3 +470,6 @@ body[data-theme^="awaited"] .elvish::after { transform: none; }
 
 /* no subtitle: leave a little air between the Elvish and the label */
 .sub[hidden] + .who { margin-top: 22px; }
+
+/* the name screen shows only the doors and the names, not how many presents */
+body[data-theme^="awaited"] .name-btn .count { display: none; }
