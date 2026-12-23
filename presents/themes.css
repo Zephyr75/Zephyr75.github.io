@@ -467,3 +467,6 @@ body[data-theme^="awaited"] .elvish::after { /* game-icons.net "polar-star" */
   background-image: none;
 }
 body[data-theme^="awaited"] .elvish::after { transform: none; }
+
+/* no subtitle: leave a little air between the Elvish and the label */
+.sub[hidden] + .who { margin-top: 22px; }

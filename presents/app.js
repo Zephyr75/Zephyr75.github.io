@@ -50,6 +50,7 @@
   function buildPicker() {
     $("#title").textContent = CFG.title || T.title;
     $("#subtitle").textContent = CFG.subtitle || T.subtitle;
+    $("#subtitle").hidden = !$("#subtitle").textContent;
     $("#who").textContent = T.who;
     if (T.elvish) { $("#elvish").textContent = T.elvish; $("#elvish").hidden = false; }
     $("#back").textContent = T.back;

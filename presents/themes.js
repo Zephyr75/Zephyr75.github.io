@@ -1319,8 +1319,8 @@
       snow: false,
       confetti: ["#b2382c", "#26402f", "#b8862b", "#f1e6cc"],
       text: {
-        title: "Un Noël depuis longtemps attendu",
-        subtitle: "Tes cadeaux t’attendent à la maison. Tu peux les déballer ici en avance, rien que pour cette fois.",
+        title: "Un Noël tant attendu",
+        subtitle: "",
         elvish: ELVISH,
         who: "Qui frappe à la porte ?",
         count: (n) => `${n} cadeau${n === 1 ? "" : "x"}`,
@@ -1342,8 +1342,8 @@
       snow: true,
       confetti: ["#c9a14a", "#efe3c6", "#b2382c"],
       text: {
-        title: "Un Noël depuis longtemps attendu",
-        subtitle: "Tes cadeaux t’attendent à la maison. Tu peux les déballer ici en avance, rien que pour cette fois.",
+        title: "Un Noël tant attendu",
+        subtitle: "",
         elvish: ELVISH,
         who: "Qui frappe à la porte ?",
         count: (n) => `${n} cadeau${n === 1 ? "" : "x"}`,
@@ -1365,8 +1365,8 @@
       snow: false,
       confetti: ["#b2382c", "#26402f", "#c9a14a", "#f1e6cc"],
       text: {
-        title: "Un Noël depuis longtemps attendu",
-        subtitle: "Tes cadeaux t’attendent à la maison. Tu peux les déballer ici en avance, rien que pour cette fois.",
+        title: "Un Noël tant attendu",
+        subtitle: "",
         elvish: ELVISH,
         who: "Qui frappe à la porte ?",
         count: (n) => `${n} cadeau${n === 1 ? "" : "x"}`,
