@@ -52,6 +52,7 @@
     $("#subtitle").textContent = CFG.subtitle || T.subtitle;
     $("#subtitle").hidden = !$("#subtitle").textContent;
     $("#who").textContent = T.who;
+    $("#who").hidden = !T.who;
     if (T.elvish) { $("#elvish").textContent = T.elvish; $("#elvish").hidden = false; }
     $("#back").textContent = T.back;
     $("#rewrap").textContent = T.rewrap;

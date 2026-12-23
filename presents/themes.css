@@ -473,3 +473,6 @@ body[data-theme^="awaited"] .elvish::after { transform: none; }
 
 /* the name screen shows only the doors and the names, not how many presents */
 body[data-theme^="awaited"] .name-btn .count { display: none; }
+
+/* no label above the doors either */
+.who[hidden] + .names { margin-top: 26px; }
