@@ -117,8 +117,9 @@
     const revealed = isRevealed(i);
 
     card.classList.remove("ready", "revealed", "touched", "pop");
+    // the present's name is only written in once it's unwrapped, never while it's still wrapped
     $("#caption").classList.remove("show");
-    $("#caption").textContent = gift.caption || "";
+    $("#caption").textContent = "";
 
     // wrap first, then let the photo show underneath
     paintWrapping();
@@ -137,6 +138,7 @@
 
     if (revealed) {
       card.classList.add("revealed");
+      $("#caption").textContent = gift.caption || "";
       $("#caption").classList.add("show");
     }
     updateNav();
@@ -307,6 +309,7 @@
     revealedAt = performance.now();
     store.set(keyFor(person, index), "1");
     card.classList.add("revealed", "pop");
+    $("#caption").textContent = person.presents[index].caption || "";
     $("#caption").classList.add("show");
     if (navigator.vibrate) navigator.vibrate([30, 40, 60]);
     const r = card.getBoundingClientRect();
