@@ -32,6 +32,7 @@
   let person = null;
   let index = 0;
   let scratch = null;   // current scratch-session state
+  let showToken = 0;    // which present the card is showing (ignores late image loads)
 
   const card = $("#card");
   const canvas = card.querySelector(".wrap");
@@ -102,9 +103,18 @@
 
     // wrap first, then let the photo show underneath
     paintWrapping();
+    // only show the photo once *this* present's picture has loaded, so the previous present's
+    // picture never peeks through the paper while the new one is still on its way
+    const token = ++showToken;
+    const ready = () => {
+      if (token !== showToken) return;
+      photoBg.style.backgroundImage = `url("${gift.image}")`;
+      requestAnimationFrame(() => token === showToken && card.classList.add("ready"));
+    };
+    photoBg.style.backgroundImage = "none";
     photo.src = gift.image;
-    photoBg.style.backgroundImage = `url("${gift.image}")`;
-    requestAnimationFrame(() => card.classList.add("ready"));
+    if (photo.complete && photo.naturalWidth) ready();
+    else { photo.addEventListener("load", ready, { once: true }); photo.addEventListener("error", ready, { once: true }); }
 
     if (revealed) {
       card.classList.add("revealed");
