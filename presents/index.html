@@ -1,59 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0f2a1f">
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
   <title>🎁 Tes cadeaux</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="themes.css">
+  <script>location.replace("../christmas/" + location.search + location.hash);</script>
+  <meta http-equiv="refresh" content="0; url=../christmas/">
 </head>
 <body>
-  <canvas id="snow" aria-hidden="true"></canvas>
-  <canvas id="confetti" aria-hidden="true"></canvas>
-
-  <!-- Screen 1: who are you? -->
-  <main id="pick" class="screen">
-    <h1 id="title" class="festive"></h1>
-    <p id="elvish" class="elvish" hidden></p>
-    <p id="subtitle" class="sub"></p>
-    <h2 id="who" class="who"></h2>
-    <div id="names" class="names"></div>
-    <!-- crédits des icônes et polices : credits.html -->
-  </main>
-
-  <!-- Screen 2: the presents -->
-  <main id="gifts" class="screen" hidden>
-    <header class="bar">
-      <button id="back" class="ghost" aria-label="Choisir un autre prénom"></button>
-      <div id="hello" class="hello"></div>
-      <button id="rewrap" class="ghost rewrap" hidden></button>
-    </header>
-
-    <div class="stage">
-      <div id="card" class="card">
-        <div class="photo-bg"></div>
-        <img class="photo" alt="Ton cadeau" draggable="false">
-        <canvas class="wrap"></canvas>
-        <div id="hint" class="hint"></div>
-      </div>
-      <p id="caption" class="caption"></p>
-    </div>
-
-    <nav id="tabs" class="tabs" aria-label="Tes cadeaux"></nav>
-    <p id="counter" class="counter"></p>
-  </main>
-
-  <!-- Full-screen photo -->
-  <div id="lightbox" class="lightbox" hidden><img alt=""></div>
-
-  <script src="presents.js"></script>
-  <script src="icons.js"></script>
-  <script src="themes.js"></script>
-  <script src="app.js"></script>
+  <p><a href="../christmas/">Tes cadeaux sont ici</a></p>
 </body>
 </html>
