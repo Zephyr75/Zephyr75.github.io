@@ -8,8 +8,7 @@ window.PRESENTS = {
     { name: "Mathou", presents: [
         { image: "img/mathou/activite.jpg", caption: "Activité au choix à faire pendant le sister-month !" } ] },
     { name: "Popsi", presents: [
-        { image: "img/popsi/blake-mortimer.jpg", caption: "Hors-série Blake & Mortimer : Affaires classées !" },
-        { image: "img/famille/puzzle.jpg", caption: "Puzzle familial des Rogers !" } ] },
+        { image: "img/popsi/blake-mortimer.jpg", caption: "Hors-série Blake & Mortimer : Affaires classées !" } ] },
     { name: "Momito", presents: [
         { image: "img/famille/puzzle.jpg", caption: "Puzzle familial des Rogers !" } ] },
   ],
